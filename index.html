@@ -1,0 +1,864 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>广金风云录</title>
+<meta name="description" content="从清远的校门到广州的公告栏，和易融鑫一起走过大学四年。校园互动文字游戏《广金风云录》。">
+<meta name="theme-color" content="#257bb5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23257bb5' width='32' height='32' rx='6'/%3E%3Cpath fill='%23fffbed' d='M3 13 29 5 21 28 14 19 24 9 11 17Z'/%3E%3Cpath fill='%23ffda62' d='m11 17 13-8-10 10-3 5Z'/%3E%3C/svg%3E">
+<style>@font-face{font-family:Jinbu;src:url(art03/DingTalk.ttf) format('truetype');font-display:swap}
+:root{--ink:#293f5a;--blue:#257bb5;--cream:#fffdf1;--gold:#ffda62;--line:#8aa5ae;--paper:linear-gradient(#738db014 1px,transparent 1px),linear-gradient(90deg,#738db014 1px,transparent 1px);font:16px/1.45 Jinbu,"Microsoft YaHei",sans-serif;color:var(--ink);font-synthesis:none}
+[hidden]{display:none!important}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;height:100vh;height:100dvh;display:grid;place-items:center;background:#172737;overflow:hidden}
+button,input{font:inherit;color:inherit}button{border:none;background:none;cursor:pointer;line-height:1.25;padding:0;display:flex;align-items:center;justify-content:center;transition:transform .18s,filter .18s,background-color .18s}
+button:focus-visible{outline:3px solid #f68746;outline-offset:3px}
+button:active:not(:disabled){scale:.97}button:disabled{cursor:default}b,strong{font-weight:400}
+#game{position:relative;width:min(100vw,177.77778dvh);aspect-ratio:16/9;container-type:inline-size;isolation:isolate;overflow:hidden;user-select:none}
+#stage,#landing,.bg,#cast,#choices,#ending,#call{position:absolute;inset:0}
+#stage{background:#284259;display:grid;grid-template-rows:minmax(0,1fr) 24%;cursor:pointer}
+#stage.cover,#stage.end{grid-template-rows:100% 0}
+.bg{width:100%;height:100%;object-fit:cover;background:#284259;pointer-events:none}
+#visual{position:relative;grid-row:1;overflow:hidden}#cast img{position:absolute;filter:drop-shadow(2px 1px 6px #11203940);pointer-events:none}
+#cast img.face{width:100%;height:100%;object-fit:contain}
+#landing{background:linear-gradient(90deg,transparent 66%,#04294720);overflow:hidden}
+.logo{position:absolute;width:49%;top:8%;left:3%;overflow:visible;filter:drop-shadow(0 .42cqw .35cqw #04407545);animation:arrive .62s ease-out}
+@keyframes arrive{from{opacity:0;transform:translateY(-10px)}}
+.icon{width:1.4em;height:1.4em;flex-shrink:0;overflow:visible}
+.titles{position:absolute;right:4.6%;width:19.3%;top:50%;transform:translateY(-50%);display:grid;gap:1.45cqw;perspective:900px}
+.titles button,#tools button,#choices button{position:relative;background-color:var(--cream);border:solid .14cqw #3b5670;border-radius:.36cqw;box-shadow:0 .22cqw 0 #c2c5ae,0 .35cqw 0 #384c5a,0 .55cqw .9cqw #19334452}
+.titles button{height:4.85cqw;font-size:1.9cqw;letter-spacing:.11em;padding:0 .6em 0 1.9em;transform:skew(-5deg);background-image:var(--paper);background-size:1cqw 1cqw}
+.titles button:before,#choices button:before{content:'';position:absolute;inset:.26cqw;border:1px dashed #c3c8b5;border-radius:.19cqw;pointer-events:none}
+.titles button:after,#tools button:after{position:absolute;content:'';bottom:0;right:0;width:.88em;height:.88em;background:linear-gradient(135deg,transparent 49%,#afd6e9 50%);border-radius:0 0 .2em 0}
+.titles .icon{position:absolute;left:9%;width:1.68em;height:1.68em;transform:rotate(-9deg) skew(5deg);filter:drop-shadow(0 .08em 0 white)}
+#start,.titles button:enabled:hover,#choices button:hover,#tools button:hover,#tools .on{background-color:var(--gold);border-color:#70502d;box-shadow:0 .22cqw #e9992f,0 .35cqw #5b4333,0 .6cqw .9cqw #17324a3d}
+#start:before,.titles button:enabled:hover:before,#choices button:hover:before{border-color:#ce8d3a}
+#start:after,.titles button:enabled:hover:after,#tools button.on:after{background:linear-gradient(135deg,transparent 49%,#f79640 50%)}
+.titles button:enabled:hover{transform:translateX(-.9cqw) skew(-5deg) rotate(-1deg)}
+.titles button:disabled{color:#72818b;filter:saturate(.25);background-color:#e2e4e2}
+#start .icon{transform:rotate(1deg);width:2.05em;height:2.05em;left:6%}
+#tools{position:absolute;top:37.8%;transform:translateY(-50%);right:-.45cqw;width:7.85cqw;display:grid;gap:.5cqw;justify-items:end;font-size:1.21cqw}
+#tools button{width:100%;height:3.35cqw;justify-content:flex-start;gap:.45em;padding-left:.7em;letter-spacing:.06em;border-radius:.38em 0 0 .38em;box-shadow:0 .13cqw #acb4b3,0 .2cqw .4cqw #2533535c;border-width:max(.105cqw,1px)}
+#tools button:after{display:none}
+#tools button:hover,#tools .on{transform:translateX(-.32cqw)}
+#tools #fold{width:46%;height:2.12cqw;justify-content:center;padding:0 .22em 0 0;color:#fff;background:#296d99;font-size:1.4em}
+#tools.fold button:not(#fold){display:none}
+#tools.fold #fold{height:3.4cqw}
+#chapter{position:absolute;left:2.1%;top:3.25%;display:flex;align-items:center;gap:.85em;padding:.18em 1.35em .18em .2em;background:var(--cream);box-shadow:.1em .17em .3em #14334c47;border-radius:.15em;color:#294464;transform:rotate(-2deg);font-size:1.26cqw;pointer-events:none}
+#chapter b{background:#307cae;color:white;padding:.08em .55em;font-size:1.12em;line-height:1.5}
+#chapter:after{content:'';position:absolute;top:-.32em;right:-.34em;width:.8em;height:1.9em;transform:rotate(18deg);background:repeating-linear-gradient(0deg,#f5bd3fcf 0 .28em,#ffdf77e6 .28em .53em)}
+#box{position:relative;grid-row:2;display:flex;align-items:center;background:linear-gradient(90deg,transparent 4.9%,#e9958759 4.9% 5%,transparent 5% 5.23%,#e9958759 5.23% 5.32%,transparent 5.32%),repeating-linear-gradient(0deg,transparent 0 calc(2.94cqw - 1px),#648db52a calc(2.94cqw - 1px) 2.94cqw),#fffdf3f7;box-shadow:0 -.28cqw 1.25cqw #072e4724;border-top:.24cqw solid #fff;padding:1.65cqw 7.25cqw 1.35cqw}
+#box:before{content:'';position:absolute;left:1.6cqw;top:1.6cqw;bottom:1.4cqw;width:1.3cqw;background:radial-gradient(circle,#3b5472 0 .33cqw,#b5b3a6 .36cqw .47cqw,transparent .5cqw) top/100% 3.45cqw}
+#name{position:absolute;left:6.3%;top:0;transform:translateY(-65%) rotate(-1.8deg);color:#fff;font-size:1.58cqw;letter-spacing:.13em;line-height:1.85;padding:0 1.65em;background:#297eba;box-shadow:0 .12em .25em #17304638;border:.12em solid white;border-radius:.15em}
+#name:after{content:'';position:absolute;top:-.23em;left:-.48em;background:#ffda62d9;transform:rotate(-20deg);height:.66em;width:1.6em}
+#name:empty{display:none}
+#text{font-size:1.76cqw;line-height:2.94cqw;letter-spacing:.045em;white-space:pre-wrap;overflow-wrap:anywhere;position:relative;top:-.28cqw}
+#next{position:absolute;bottom:2.1%;right:2.2%;width:4cqw;height:3cqw;color:#247db9;font-size:0}
+#next:before{content:'';width:1.3cqw;height:1cqw;background:#2c83b5;clip-path:polygon(0 0,100% 0,50% 100%);animation:drift 1.25s ease-in-out infinite}
+@keyframes drift{50%{transform:translateY(.32cqw)}}
+.end~#next{width:auto;height:auto;color:#fff;font-size:1.5cqw;gap:.5em;text-shadow:0 1px 4px #000}
+.end~#next:before{background:#fff}
+#choices,#call,#ending{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.15cqw;background:#0a21354d}
+#choices:empty,#ending:empty{display:none}
+#choices button{width:53%;min-height:4.5cqw;padding:.55em 1.7em;font-size:1.53cqw;letter-spacing:.045em;gap:.8em;background-image:var(--paper);background-size:1cqw 1cqw}
+#choices button:hover{transform:translateY(-.18cqw)}
+#choices button:after{content:'';position:absolute;left:-.48em;top:24%;height:52%;width:1.04em;background:#67b5cf;box-shadow:inset 0 -.23em #3387af;transform:rotate(-5deg)}
+#choices button:nth-child(2):after{background:#ffba68;box-shadow:inset 0 -.23em #ef8950}
+#choices button:nth-child(3):after{background:#8ed6a1;box-shadow:inset 0 -.23em #4eab7a}
+#choices img{height:2.3em;width:4em;object-fit:cover;border:.12em solid white;box-shadow:1px 1px 4px #23365169;transform:rotate(-4deg)}
+#choices small{white-space:nowrap;border:.1em solid #c8684f;color:#bc5c43;transform:rotate(-7deg);padding:.08em .26em}
+#ending{text-align:center;white-space:pre-line;font-size:2.55cqw;letter-spacing:.09em;line-height:1.9;color:white;text-shadow:0 .12em .24em #112436;background:#08183266}
+#call{background:#10293ece;color:white;font-size:1.5cqw;gap:.45em}
+#call img{width:5.5em;height:5.5em;border-radius:50%;object-fit:cover;object-position:top;background:#ace0f5;border:3px solid white}
+#call strong{font-size:1.5em}#call button{padding:.57em 1.5em;background:#3aac74;gap:.4em;border-radius:4em;margin-top:.5em}
+#read{position:absolute;left:1.5%;top:3%;background:#204469;color:white;padding:.42em .8em;font-size:1.2cqw;border:1px solid #fff;border-radius:.2em}
+#error:not(:empty){position:absolute;bottom:2%;left:2%;color:white;background:#874439;padding:.55em 1em}
+dialog{border:0;background:var(--paper),#fffdf1;background-size:18px 18px;border-radius:5px;width:min(660px,92vw);max-width:none;max-height:92dvh;box-shadow:0 4px #dfdac2,0 6px #fffcec,0 16px 50px #16335870;padding:0;color:var(--ink);font-size:clamp(16px,1.32vw,21px);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;animation:arrive .2s ease-out}
+dialog::backdrop{background:#09223886;backdrop-filter:blur(3px)}
+header{padding:.9em 1.1em .65em 0;display:flex;justify-content:space-between;align-items:center;border-bottom:2px dashed #c4c9bb;flex:none}
+header strong{display:flex;gap:.5em;align-items:center;background:#ffdd72;letter-spacing:.1em;font-size:1.32em;padding:.22em 1.5em .22em 1em;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%)}
+header button{border-radius:50%;background:#fff8e3;border:2px solid #976450;font-size:1.35em;height:1.45em;width:1.45em;color:#9a4d3f}
+header button:hover{background:#ffc2a4}
+#content,#messages{min-height:0;overflow:auto;scrollbar-color:#83adbc transparent;scrollbar-width:thin;padding:1.35em;display:flex;flex-direction:column;gap:.98em;overscroll-behavior:contain}
+#content>*{flex-shrink:0}
+#content button{padding:.55em 1em;background:#fffef7;border:1.5px solid #98acb4;border-radius:4px;box-shadow:0 3px #c7d2cf}
+#content button:not(:disabled):hover,#content button.chosen{background:#fff0ba;border-color:#c0843e}
+#content button.primary{background:var(--gold);border-color:#c58a3f;box-shadow:0 3px #e7b758}
+#content button:disabled:not(.slot){opacity:.52}
+#content label,.pick{display:flex;align-items:center;padding:.55em 0;gap:.65em;border-bottom:1px solid #d2dad7}
+#content label span,.pick span{width:5em;white-space:nowrap}
+#content input{min-width:50px;flex:1;accent-color:#2c8db1}
+#content output{color:var(--blue);width:5em;text-align:right}
+#content p{margin:0;border-bottom:1px solid #b4c8ce91;line-height:1.65;padding:.35em 0;color:#44556c}
+#content p b{margin-right:.7em;color:#17789f}
+#content small{color:#32758e}#content[data-page="游戏菜单"]{display:grid;grid-template-columns:1fr 1fr}
+.album{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15em}
+#content .slot{display:block;text-align:left;padding:.4em;background:#fff;border:solid 1px #d5cfb5;box-shadow:0 3px 5px #3b442523;overflow:hidden;border-radius:2px}
+#content .slot:not(:disabled):hover{transform:translateY(-2px) rotate(-.8deg)}
+.thumb{position:relative;background:#e5edeb;display:grid;place-items:center;color:#72858f;height:clamp(80px,17dvh,158px);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.thumb b{position:absolute;top:6px;left:0;background:#ffde71;color:var(--ink);font-size:.83em;padding:.24em .66em}
+.slot:first-child b{background:#347fa6;color:white}
+.detail{display:flex;flex-direction:column;justify-content:center;gap:.18em;min-height:4.6em;padding:.4em .25em 0}
+.detail span,.detail strong{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.detail span{font-size:.86em;color:#697680}.detail small{font-size:.72em}
+#reader{width:min(920px,94vw)}
+#messages{display:grid;grid-template-columns:1fr 1fr;gap:1.6em;background:#edf1f0}
+#messages section{display:flex;flex-direction:column;gap:.5em}#messages b,#messages small{align-self:center;color:#506b79}
+#messages p{margin:0;border-radius:.4em;padding:.4em .66em;align-self:start;background:white;max-width:90%}#messages p.me{align-self:end;background:#adeda6}
+.classic .logo{display:none}
+@media (orientation:landscape){.classic .titles{top:auto;bottom:4%;gap:.56cqw;transform:none;width:16%}.classic .titles button{height:3.75cqw;font-size:1.48cqw}}
+@media(max-width:600px){
+ #content,#messages{padding:1em;gap:.75em}#messages{grid-template-columns:1fr}
+ #content .pick button{padding:.5em .45em;font-size:.91em}
+ .album{gap:.65em}.detail small{font-size:.69em}
+}
+@media(max-aspect-ratio: 6/5){
+ #game{width:100vw;height:100dvh;aspect-ratio:auto}
+ .cover .bg{object-position:54% 50%}
+ #landing{background:linear-gradient(0deg,#20324f3d,transparent 65%)}.logo{width:92%;top:6%;left:2%}
+ .titles{right:5%;width:min(46%,30dvh);gap:1.75dvh;top:auto;bottom:7%;transform:none}
+ .titles button{font-size:min(4.6cqw,2.8dvh);height:min(11.5cqw,6.9dvh);border-radius:4px;box-shadow:0 2px #c2c5ae,0 3px #384c5a,0 5px 9px #19334452;background-size:12px 12px;border-width:1.5px}
+ .titles button:before,#choices button:before{inset:3px}
+ #stage{grid-template-rows:minmax(0,1fr) clamp(175px,30dvh,290px)}
+ .bg{height:calc(100% - clamp(175px,30dvh,290px));object-position:center center}
+ .end .bg,.cover .bg{height:100%}
+ #cast{top:auto;height:min(100%,100cqw)}#cast.group{height:min(100%,56cqw);right:8%}#cast.singleRight{right:16%}
+ #cast:has(.face){height:100%}
+ #chapter{font-size:clamp(12px,3.2cqw,18px);top:2%;left:3%}
+ #tools{top:33%;width:clamp(44px,10cqw,66px);font-size:clamp(12px,2.9cqw,17px);gap:.6dvh}
+ #tools button{height:clamp(32px,6.9dvh,64px);flex-direction:column;padding:0;justify-content:center;gap:.12em}
+ #tools button .icon{width:min(1.7em,3.8dvh);height:min(1.7em,3.8dvh)}
+ #tools #fold,#tools.fold #fold{height:34px;width:92%}
+ #box{padding:14px 7% 22px 8%;background:repeating-linear-gradient(0deg,transparent 0 30px,#83aabb38 30px 31px),#fffdf2}
+ #box:before{width:3%;bottom:6%;top:5%;background:radial-gradient(circle,#526879 0 2px,#c0bfb9 2px 3px,transparent 3px) top/100% 32px}
+ #name{font-size:clamp(16px,4cqw,22px)}
+ #text{font-size:clamp(16px,4.55cqw,23px);line-height:1.64}
+ #next{width:40px;height:32px;bottom:1%;right:2%}#next:before{width:15px;height:10px}
+ #ending{font-size:clamp(20px,5.5cqw,35px)}
+ .end~#next{font-size:18px;padding:14px}
+ #choices{gap:12px}
+ #choices button{width:74%;font-size:clamp(14px,3.6cqw,20px);padding:12px;line-height:1.45;border-radius:4px;background-size:12px 12px}
+ #choices img{width:3.3em}
+ #call{font-size:18px}#read{font-size:14px;left:4%;top:4%}
+ .bg[data-key=B30],.bg[data-key=B01]{object-fit:contain;background:#354b63}
+ .classic .titles{bottom:4%}#stage.cover .bg[data-key=B13]{object-fit:contain;object-position:top;background:#73c1ee}
+}
+@media(max-aspect-ratio:6/5) and (max-height:710px){
+ #text{font-size:16px;line-height:1.5}#tools button .icon{display:none}
+ #box{padding:9px 6% 12px 8%}
+ #tools button{height:6.35dvh}#tools{width:55px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#tools #auto.on .icon{display:none}
+#tools #auto.on:before{content:'';width:.53em;height:.92em;border-inline:.28em solid #35547a}
+#chapter b{font-variant-numeric:tabular-nums}
+#stage:not(.cover):has(#call:not([hidden]))~#chapter{display:none}
+#tools button:focus:not(:focus-visible){outline:none}
+#panel:has(#content[data-page="对话回看"]) #content{gap:.35em}
+@media(max-aspect-ratio:6/5){
+ #choices button{width:min(71%,calc(100% - 106px));letter-spacing:0;padding:12px 8px}
+ #choices small{font-size:11px}
+ .bg[data-key=B30],.bg[data-key=B01]{object-fit:cover;filter:blur(12px) brightness(.75)}
+ #visual.media:before{content:'';background:var(--scene) center/contain no-repeat;position:absolute;inset:0;animation:appear .5s both}
+ #visual.chat:before{background-size:132% auto;right:10%;background-position:53% center}
+ #visual.media{background:#0625431a}
+ #read{font-size:16px;padding:.5em 1em;top:9%;left:45%;transform:translateX(-50%)}
+ #read:hover{background:#276497}
+ #box{align-items:flex-start;padding-top:clamp(25px,5.5dvh,60px)}
+ #text{line-height:1.65}
+ #cast.singleRight{right:21%}
+ #tools button:has(.icon){padding-right:2px}
+}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+@media(max-aspect-ratio:6/5) and (max-width:360px),(max-aspect-ratio:6/5) and (max-height:710px){
+ #text{font-size:16px;letter-spacing:0;line-height:1.45}#box{padding-top:22px}
+ #choices button{width:calc(100% - 115px);font-size:13px;padding:9px 7px}
+ #tools{width:clamp(37px,11vw,49px)}
+ #visual.chat:before{right:12%}
+}
+@media(aspect-ratio > 6/5) and (max-width:1000px){
+ #tools{width:8.8cqw;font-size:max(10px,1.4cqw);gap:.6cqw}
+ #tools button{height:3.94cqw;padding-left:.4em;gap:.26em}
+ #tools #fold{height:3cqw;width:60%}
+ #chapter{font-size:1.52cqw}
+ #text{font-size:max(12px,1.96cqw);line-height:1.5;letter-spacing:.02em}
+ #name{font-size:1.9cqw}
+ #choices button{font-size:1.9cqw;width:60%}
+ #read{font-size:1.65cqw}
+ #call{font-size:1.9cqw}
+ .titles{width:21.4%;right:3.9%}.titles button{font-size:2.13cqw;height:5.4cqw}
+}
+#musicBtn{position:absolute;left:3%;bottom:5%;color:#24476b;background:#fffdf3f5;box-shadow:0 3px 0 #456077a8;gap:.6em;font-size:clamp(13px,1.15cqw,21px);padding:.6em 1em;border:1px solid #839ab2;border-radius:4px;transform:rotate(-2deg)}
+ #musicBtn:hover{background:#ffdf72}
+ #musicBtn svg{width:1.35em;height:1.35em}
+ #musicBtn.sounding .slash{display:none}
+ @media(max-aspect-ratio:6/5){#musicBtn{bottom:7.4%;font-size:min(3.55cqw,17px);padding:.6em .75em}}
+ #rotate{margin:0;inset:0;max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh;overflow:auto;box-shadow:none;border:none;border-radius:0;padding:0 0 max(12px,env(safe-area-inset-bottom));background:linear-gradient(#c7eafe80,#e1f2f900 55%),var(--paper),#e3f3fc;background-size:100% 100%,20px 20px,20px 20px,auto;animation:none}
+#rotate[open]{align-items:center;justify-content:center;gap:clamp(18px,4.8dvh,50px)}
+#rotate::backdrop{background:#e3f3fc;backdrop-filter:none}
+.postcard{width:min(87vw,56dvh,530px);padding:2.2%;padding:min(2.2vw,1.2dvh,13px);background:#fffdf5;border:1px solid #d1d5c5;box-shadow:0 5px #f5f0df,0 7px #bacfda,0 15px 40px #23486b2e;position:relative;flex-shrink:0}
+.postcard:before{position:absolute;content:"";width:30%;height:6%;left:35%;top:-2.2%;background:repeating-linear-gradient(45deg,#ffe087ee 0 7px,#ffd15de8 7px 14px);transform:rotate(-5deg);z-index:1}
+.campus{position:relative;aspect-ratio:1.63;background:url(art03/campus.png) 45% center/cover}
+.campus b{position:absolute;left:5%;top:19%;font-size:min(6.6vw,4.2dvh,38px);color:#165799;transform:rotate(-5deg);paint-order:stroke fill;-webkit-text-stroke:.2em white;filter:drop-shadow(0 .12em #175f9d)}
+.campus b:after{content:"";display:block;height:.14em;border-radius:70%;background:#ffd254}
+.turnNote{text-align:center;padding:min(2.8dvh,6vw) 0 min(3.5dvh,7vw)}
+.turnNote svg{width:min(30vw,17dvh,168px)}
+.phone{transform-origin:79px 66px;animation:turnPhone 3.4s cubic-bezier(.45,0,.24,1) infinite}
+@keyframes turnPhone{0%,12%{transform:rotate(0)}45%,78%{transform:rotate(90deg)}100%{transform:rotate(0)}}
+.turnNote h1{font-size:min(7vw,4.4dvh,40px);letter-spacing:.06em;margin:.38em 0 .2em}
+.turnNote p{font-size:min(4.4vw,2.9dvh,23px);color:#36729a;margin:0}
+.rotateHelp{width:84%;color:#44627b;text-align:center;font-size:clamp(12px,min(3.5vw,2.5dvh),18px);text-wrap:balance}
+html.waitTurn #game{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.phone{animation:none;transform:rotate(90deg)}}
+/* 校园公告栏。整张海报可操作，窄屏时以公告栏为单位缩放。 */
+#choices.bulletin{background:linear-gradient(#17274524,#132b4659);font-size:1cqw;cursor:default}
+#choices.bulletin.preview{cursor:pointer;animation:appear .5s both}
+.noticeboard{box-sizing:border-box;width:60em;height:35.5em;position:relative;top:1.05em;display:flex;align-items:center;justify-content:center;gap:4em;
+ background-color:#e6b781;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='125' height='110'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.45' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32  0 0 0 0 .15  0 0 0 0 .06   1.7 0 0 0 -.76'/%3E%3C/filter%3E%3Cpath d='M0 0H125V110H0Z' filter='url(%23c)' opacity='.69'/%3E%3C/svg%3E"),linear-gradient(114deg,#fff8d532,#cf885526);
+ background-size:11em 9.7em,100% 100%;border:.72em solid #ffd399;border-radius:.43em;outline:.17em solid #684433;
+ box-shadow:inset 0 0 0 .16em #a06539,inset .18em .28em .75em #75370b66,0 .46em #ab6637,0 .62em #573b32,0 1.1em 2.3em #12283e70}
+.noticeboard:before,.noticeboard:after{content:'';position:absolute;width:.47em;height:.47em;top:-.6em;left:-.54em;border-radius:50%;background:#a86a3a;box-shadow:0 35.3em #a86a3a,inset .07em .07em .06em #704320}
+.noticeboard:after{right:-.54em;left:auto}
+.boardSign{position:absolute;left:50%;top:-2.73em;transform:translateX(-50%);border:.16em solid var(--cream);background:#2876a9;color:white;display:flex;align-items:center;justify-content:center;gap:.65em;width:19.8em;height:3.85em;box-shadow:0 .19em #1f4c69,0 .35em .41em #56360a47;border-radius:.25em}
+.boardSign b{font-size:2.05em;letter-spacing:.17em;padding-left:.16em}
+.boardSign:before,.boardSign:after{content:'';width:.56em;height:.56em;border-radius:50%;background:#ffda67;box-shadow:inset .08em .12em #fff5be,0 .09em #153b64}
+.boardHint{position:absolute;right:1.35em;top:-1.7em;padding:.28em 1em;transform:rotate(3deg);box-shadow:.03em .12em .21em #7b50376b;color:#423c32;background:#ffdf79;letter-spacing:.05em}
+.boardHint b{display:block;font-size:1.32em}
+.boardHint:before{content:'';position:absolute;top:27%;left:-.62em;width:1.35em;height:.84em;transform:rotate(-28deg);background:#fff5cbbb}
+#choices.bulletin .poster{display:flex;align-items:center;flex-direction:column;position:relative;top:.42em;font-size:inherit;letter-spacing:0;width:23em;min-height:0;padding:.42em;gap:0;line-height:1.28;border:0;border-radius:0;transform:rotate(var(--tilt));background:var(--cream);box-shadow:.12em .36em .62em #50331273,0 1px #aea88c;transition:transform .21s,box-shadow .21s;--tilt:-1.7deg;--accent:#115b90;--stripe:#54bac7;--pin:#3c94d5}
+#choices.bulletin .poster.job{--tilt:1.6deg;--accent:#a33d1e;--stripe:#fa9632;--pin:#f05e44}
+#choices.bulletin .poster:before{content:'';position:absolute;left:50%;top:-.57em;right:auto;bottom:auto;width:1.32em;height:1.32em;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 35% 28%,white 2%,#fffd 7%,transparent 22%),linear-gradient(135deg,#ffffff42,transparent 55%,#12283f33),var(--pin);border:.07em solid #36445744;box-shadow:0 .21em .08em #563730b3,.14em .35em .27em #5239215e;z-index:2}
+#choices.bulletin .poster:after{content:none}
+.posterArt{display:block;width:100%;aspect-ratio:1;flex:none;background:var(--posters) left center/200% 100% no-repeat}
+.job .posterArt{background-position:right center}
+.posterCopy{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:5.43em;background-image:var(--paper);background-size:1em 1em;border-bottom:.27em solid var(--stripe);color:var(--ink)}
+.posterCopy b{font-size:1.67em;color:var(--accent);letter-spacing:.08em}
+.posterCopy span{font-size:1.4em;margin-top:.12em;letter-spacing:.05em}
+#choices.bulletin .poster small{position:absolute;right:-.66em;top:58%;font-size:1.42em;background:#fff9e9f5;box-shadow:0 .09em .28em #20313e3a;color:#c24130;border:.13em double currentColor;transform:rotate(-9deg);padding:.18em .49em}
+#choices.bulletin button.poster:is(:hover,:focus-visible){transform:translateY(-.37em) rotate(0deg) scale(1.035);box-shadow:0 0 0 .29em #ffdd54,.25em .75em .92em #59341173;z-index:3}
+#choices.bulletin button.poster:active{transform:translateY(.1em) scale(.99)}
+@media(max-aspect-ratio:6/5){
+ #choices.bulletin{font-size:1.32cqw;right:7%}
+}
+@media(max-width:950px) and (min-aspect-ratio:6/5){
+ .posterCopy span{font-size:1.67em}
+ .posterCopy b{font-size:1.92em}
+ .boardHint b{font-size:1.62em}
+}
+
+:root{--posters:url("assets/06-posters.webp")}
+/* The small in-scene admissions page tracks the monitor in the original photo. */
+.bg.memory{overflow:hidden}
+.memory>img,.memory>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.memory>svg{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;pointer-events:none}
+.memory .found,.memory .credentials{opacity:0}
+.memory.submitted .credentials{opacity:.74}
+.memory.ready .credentials{opacity:0}
+.memory.ready .found{opacity:1;transition:opacity 140ms ease-out}
+
+#landing.needsTap .titles,#landing.needsTap #musicBtn{display:none}
+#enterCover{position:absolute;inset:0;width:100%;height:100%;z-index:4;align-items:flex-end;padding-bottom:6.2%;color:var(--ink);background:linear-gradient(transparent 69%,#0c33524a)}
+#enterCover .entryLabel{position:relative;display:flex;align-items:center;justify-content:center;gap:.65em;font-size:clamp(15px,2.05cqw,42px);letter-spacing:.12em;line-height:1.4;padding:.48em 1.8em .48em 1.56em;transform:rotate(-2deg);border:.08em solid #294866;border-radius:.18em;background:var(--paper),var(--cream);background-size:.52em .52em;box-shadow:0 .13em #e3ca91,0 .21em #294866,0 .32em .55em #09213952;transition:background-color .2s}
+.entryLabel:before,.entryLabel:after{position:absolute;content:"";background:repeating-linear-gradient(90deg,#ffcb45dd 0 .23em,#ffdf7ee6 .23em .46em);height:.67em;width:1.86em;transform:rotate(-27deg);top:-.02em;left:-.55em}
+.entryLabel:after{top:auto;bottom:-.03em;right:-.56em;left:auto}
+#enterCover .icon{width:1.64em;height:1.64em;transform:rotate(-9deg)}
+#enterCover:active{scale:1}
+#enterCover:active .entryLabel{scale:.97}
+#enterCover:focus-visible .entryLabel,#enterCover:hover .entryLabel{background-color:#ffde77}
+</style><main id="game">
+<div id="stage" class="cover"><img class="bg" data-key="COVER" data-source="art03/campus.png" src="art03/campus.png" alt=""><div id="visual">
+<div id="cast"></div><div id="choices"></div><div id="ending"></div>
+<div id="call" hidden><img src="assets/P08.webp" alt=""><strong>陈寻</strong><span>邀请你进行语音通话</span><button id="answer" data-icon="phone">接听</button></div>
+<button id="read" hidden>放大阅读</button></div>
+<div id="box" hidden><div id="name"></div><div id="text"></div></div></div>
+<section id="landing" aria-label="广金风云录">
+<svg class="logo" role="img" aria-label="广金风云录" viewBox="0 0 805 346">
+<defs>
+ <linearGradient id="sea" x1="0%" y1="0%" x2="10%" y2="100%"><stop stop-color="#168acb"/><stop offset=".88" stop-color="#145199"/></linearGradient>
+ <g id="letters" font-size="143" stroke-linejoin="round">
+ <text transform="translate(38 223) rotate(-7) skewX(-6)" font-size="165">广</text>
+ <text transform="translate(182 202) rotate(3)">金</text>
+ <text transform="translate(310 208) rotate(-5)" font-size="165">风</text>
+ <text transform="translate(461 204) rotate(3)" font-size="136">云</text>
+ <text transform="translate(579 206) rotate(5)" font-size="151">录</text>
+ </g>
+ <path id="spark" d="M0 -19 Q2 -2 16 0Q2 3 0 19Q-3 2 -16 0Q-2 -4 0 -19" fill="#ffdc61" stroke="#fff" stroke-width="3"/>
+<clipPath id="wisp" clipPathUnits="userSpaceOnUse"><rect id="revealTrail" x="200" y="-60" width="442" height="190"/></clipPath></defs>
+<g transform="rotate(-4 390 180)">
+ <path d="M33 247 Q356 202 727 239 L674 246 707 251 Q380 228 99 272L121 261 56 269Z" fill="#ffcc47"/>
+ <path d="M50 275Q292 238 500 248" stroke="white" stroke-width="3" fill="none"/>
+ <use href="#letters" fill="#164473" stroke="#164473" stroke-width="16" y="7"/>
+ <use href="#letters" fill="white" stroke="white" stroke-width="17"/>
+ <use href="#letters" fill="url(#sea)" stroke="#185994" stroke-width="2"/>
+ <use href="#spark" x="49" y="75"/><use href="#spark" x="730" y="182"/><use href="#spark" x="289" y="50"/>
+ <path id="trail" clip-path="url(#wisp)" d="M210 34C255 -8 360 -11 448 16S555 27 528 6S510 60 619 38" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="9 10" stroke-linecap="round"/>
+ <g id="plane" transform="translate(613 37) rotate(-11)" stroke-linejoin="round" stroke="#226099" stroke-width="3">
+ <path fill="#fff" d="M0 0L108 -21 55 49 48 23 21 28 22 11Z" stroke="white" stroke-width="11"/>
+ <path fill="#fffdf3" d="M0 0L108 -21 55 49 48 23 21 28 22 11Z"/>
+ <path fill="#81c7e9" d="M22 11L108 -21 36 16 21 28Z"/>
+ <path fill="#ffcd51" d="M48 23L36 16 21 28Z"/></g>
+</g>
+</svg>
+<button id="enterCover" hidden aria-label="点击进入，播放封面音乐"><span class="entryLabel" data-icon="plane">点击进入</span></button>
+<button id="musicBtn" class="sounding" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 30 30" fill="#70b8e0" stroke="#214265" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21V6L25 3V19M11 11L25 8"/><ellipse cx="7" cy="22" rx="4" ry="3.5"/><ellipse cx="21" cy="20" rx="4" ry="3.5"/><path class="slash" d="M3 3 27 27" stroke="#b64a35" stroke-width="3"/></svg><span>音乐加载中</span></button>
+ <nav class="titles">
+<button id="start" data-icon="plane" onclick="begin()">开始游戏</button>
+<button id="resume" data-icon="book" onclick="loadSlot(0)">继续游戏</button>
+<button data-icon="folder" onclick="slots()">读取存档</button>
+<button data-icon="gear" onclick="settings()">游戏设置</button>
+<button data-icon="full" onclick="fullscreen()"><span class="expand">全屏显示</span></button>
+</nav>
+</section>
+<div id="chapter" hidden></div>
+<nav id="tools" aria-label="游戏操作" hidden>
+<button data-icon="auto" id="auto" onclick="toggle()">自动</button>
+<button data-icon="book" onclick="logbook()">回看</button>
+<button data-icon="save" onclick="slots(true)">存档</button>
+<button data-icon="folder" onclick="slots()">读档</button>
+<button data-icon="gear" onclick="settings()">设置</button>
+<button data-icon="menu" onclick="menu()">菜单</button>
+<button id="fold" onclick="fold()" aria-label="收起功能栏" title="收起功能栏">»</button>
+</nav>
+<button id="next" hidden onclick="step()" aria-label="下一句"></button>
+<div id="error" role="alert"></div>
+</main>
+<dialog id="rotate" aria-labelledby="turnTitle" aria-describedby="turnHint" closedby="none">
+ <div class="postcard">
+  <div class="campus"><b>广金风云录</b></div>
+  <div class="turnNote">
+   <svg viewBox="0 0 158 133" aria-hidden="true" fill="none" stroke="#28577e" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="79" cy="66" r="57" fill="#e0f4fc" stroke="none"/>
+    <g stroke-width="4.5">
+     <path d="M14 62A66 66 0 0 1 56 5m-13 -2 13 2-6 13M144 71a66 66 0 0 1-42 57m13 2-13-2 6-13"/>
+    </g>
+    <g class="phone">
+     <rect x="49" y="14" width="60" height="104" rx="10" fill="#61a3cb" stroke-width="4"/>
+     <rect x="49" y="11" width="60" height="104" rx="10" fill="#fffcf0" stroke-width="4"/>
+     <rect x="55" y="17" width="48" height="92" rx="6" fill="#94d9fa" stroke="none"/>
+     <path d="M55 77l17-16 13 12 18-20v49q0 7-7 7H62q-7 0-7-7Z" fill="#6bb89c" stroke="none"/>
+     <circle cx="72" cy="44" r="9" fill="#ffdb59" stroke="white" stroke-width="2"/>
+     <path d="M71 18h16M71 104h16" stroke-width="4"/>
+    </g>
+   </svg>
+   <h1 id="turnTitle">请将手机横过来</h1>
+   <p id="turnHint">横屏后自动进入游戏</p>
+  </div>
+ </div>
+ <div class="rotateHelp">画面没有旋转？请关闭竖屏锁定，开启自动旋转。</div>
+</dialog>
+<dialog id="panel"><header><strong id="heading"></strong><button onclick="closePanel()" aria-label="关闭">×</button></header><div id="content"></div></dialog>
+<dialog id="reader"><header><strong>聊天记录</strong><button onclick="$('reader').close()" aria-label="关闭">×</button></header><div id="messages"></div></dialog>
+<script>
+for(const [title,...lines] of [
+ ['甜甜','#2025年9月11日 20:53','>你们知道吗？！','>我舍友三更半夜不睡觉','>我老是被吵醒！！！','>真是服了！','>语音 15″','#2025年9月11日 20:55','不气不气','你有跟她们聊过了么？','>还没有，我不知道要怎么开口','要不要找时间跟她们沟通一下呀，我感觉她们可以理解的！'],
+ ['一家三口（3）','#2025年9月10日 19:52','鑫，刚开学还适应吗？','>还不太适应','跟舍友关系怎么样？','>就说了几句话，还不熟','>生活习惯相差比较大','有沟通过吗？','孩子，出门在外，要学会交流','这是成长的第一步','我相信你可以解决这个问题的','#20:19','>嗯']]){
+ const section=document.createElement('section');section.append(document.createElement('b'));section.firstChild.textContent=title;
+ for(const line of lines){let t=document.createElement(line[0]==='#'?'small':'p');t.textContent=line.replace(/^[>#]/,'');if(line.startsWith('>'))t.className='me';section.append(t)}
+ document.getElementById('messages').append(section)
+}
+
+const D={"nodes":{"Q00":{"beats":[{"id":"L003"},{"id":"L005"},{"id":"L007"},{"id":"L009"},{"id":"L011"},{"id":"L013"},{"id":"L015"},{"id":"L017"},{"id":"L019"},{"id":"L021"},{"id":"L023"},{"id":"L025"},{"id":"L027"},{"id":"L029"},{"id":"L031"},{"id":"L033"},{"id":"L035"},{"id":"L037"},{"id":"L039"}],"next":"Q01"},"Q01":{"beats":[{"id":"L041"},{"id":"L043"}],"next":null,"choices":[{"beats":[{"id":"L046"}],"next":"Q02","label":"默默忍受并和家人与朋友吐槽"},{"beats":[{"id":"L051"},{"id":"L053"},{"id":"L055"},{"id":"L057"},{"id":"L059"}],"next":"Q02","label":"找辅导员换宿舍"}]},"Q02":{"beats":[],"next":null,"choices":[{"beats":[],"next":"Q02R","label":"回到宿舍大发雷霆，说自己受不了了！！！"},{"beats":[],"next":"Q03","label":"与舍友讨论各自的生活习惯，拟定宿舍公约"}]},"Q02R":{"beats":[{"id":"L065"},{"id":"L067"},{"id":"L069"},{"id":"L071"},{"id":"L073"}],"next":"Q03"},"Q03":{"beats":[{"id":"L076"}],"next":"Q05"},"Q05":{"beats":[{"id":"L079"},{"id":"L081"},{"id":"L083"},{"id":"L085"},{"id":"L087"},{"id":"L089"},{"id":"L091"}],"next":null,"choices":[{"beats":[{"id":"L094"}],"next":"Q08","label":"主动跟宋时微了解街舞社，并要一张报名表"},{"beats":[{"id":"L097"},{"id":"L099"},{"id":"L101"},{"id":"L103"},{"id":"L105"},{"id":"L107"}],"next":"Q08","label":"默默看着学姐离开"}]},"Q08":{"beats":[{"id":"L110"},{"id":"L112"}],"next":null,"choices":[{"beats":[{"id":"L115"}],"next":"Q09","label":"迎难而上，认真听课"},{"beats":[{"id":"L130"}],"next":"Q10","label":"上课玩手机，随它去吧"}]},"Q09":{"beats":[{"id":"L117"}],"next":null,"choices":[{"beats":[{"id":"L120"}],"next":"Q11","label":"周六先去图书馆学习，周日再玩"},{"beats":[{"id":"L123"},{"id":"L125"},{"id":"L127"}],"next":"Q11","label":"周六出去玩， 周日写作业"}]},"Q10":{"beats":[{"id":"L132"}],"next":null,"choices":[{"beats":[{"id":"L135"}],"next":"Q11","label":"利用周末一点点补漏"},{"beats":[{"id":"L138"},{"id":"L140"}],"next":"Q11","label":"爽玩！！！"}]},"Q11":{"beats":[{"id":"L143"}],"next":"Q12"},"Q12":{"beats":[{"id":"L145"},{"id":"L147"},{"id":"L149"},{"id":"L151"}],"next":null,"choices":[{"beats":[{"id":"L154"}],"next":"Q13","label":"每周抽时间去操场跑800m"},{"beats":[{"id":"L157"},{"id":"L159"},{"id":"L161"},{"id":"L163"}],"next":"Q13","label":"心想跑多少是多少"}]},"Q13":{"beats":[{"id":"L166"},{"id":"L168"},{"id":"L170"}],"next":"Q14"},"Q14":{"beats":[{"id":"L172"},{"id":"L174"}],"next":null,"choices":[{"beats":[],"next":"Q15","label":"主动出击！！！"},{"beats":[{"id":"L178"},{"id":"L180"},{"id":"L182"},{"id":"L184"}],"next":"Q15","label":"和同学大眼瞪小眼"}]},"Q15":{"beats":[{"id":"L187"},{"id":"L189"},{"id":"L191"},{"id":"L193"},{"id":"L195"},{"id":"L197"}],"next":"Q17"},"Q17":{"beats":[],"next":null,"choices":[{"beats":[{"id":"L200"},{"id":"L202"},{"id":"L204"},{"id":"L206"},{"id":"L208"},{"id":"L210"},{"id":"L212"},{"id":"L214"}],"next":"Q21","label":"加"},{"beats":[{"id":"L217"},{"id":"L219"},{"id":"L221"},{"id":"L223"},{"id":"L225"},{"id":"L227"},{"id":"L229"},{"id":"L231"},{"id":"L233"},{"id":"L235"},{"id":"L237"}],"next":"Q21","label":"不加"}]},"Q21":{"beats":[{"id":"L240"},{"id":"L242"},{"id":"L244"},{"id":"L246"}],"next":"Q23"},"Q23":{"beats":[{"id":"L248"},{"id":"L250"},{"id":"L252"},{"id":"L254"},{"id":"L256"}],"next":"Q24"},"Q24":{"beats":[{"id":"L258"},{"id":"L260"},{"id":"L262"},{"id":"L264"},{"id":"L266"},{"id":"L268"},{"id":"L270"},{"id":"L272"}],"next":"G01"},"G01":{"beats":[{"id":"L275"},{"id":"L277"},{"id":"L279"},{"id":"L281"},{"id":"L283"}],"next":null,"choices":[{"beats":[{"id":"L286"}],"next":"G02","label":"告诉他今晚再见面，自己把东西搬回宿舍"},{"beats":[{"id":"L289"},{"id":"L291"},{"id":"L293"},{"id":"L295"}],"next":"G02","label":"约他先到食堂吃饭，吃完再回宿舍收拾行李"}]},"G02":{"beats":[{"id":"L298"},{"id":"L300"}],"next":null,"choices":[{"beats":[{"id":"L303"},{"id":"L305"},{"id":"L307"}],"next":"G03","label":"直接追问"},{"beats":[{"id":"L310"},{"id":"L312"},{"id":"L314"}],"next":"G03","label":"阴阳怪气"},{"beats":[{"id":"L317"}],"next":"G03","label":"假装没有察觉"}]},"G03":{"beats":[{"id":"L320"},{"id":"L322"},{"id":"L324"},{"id":"L326"},{"id":"L328"},{"id":"L330"},{"id":"L332"},{"id":"L334"}],"next":null,"choices":[{"beats":[{"id":"L337"},{"id":"L339"},{"id":"L341"}],"next":"G04","label":"主动打招呼"},{"beats":[{"id":"L344"},{"id":"L346"},{"id":"L348"}],"next":"G04","label":"一言不发"}]},"G04":{"beats":[{"id":"L351"},{"id":"L353"},{"id":"L355"},{"id":"L357"},{"id":"L359"},{"id":"L361"},{"id":"L363"},{"id":"L365"},{"id":"L367"},{"id":"L369"},{"id":"L371"}],"next":"G05"},"G05":{"beats":[{"id":"L373"},{"id":"L375"},{"id":"L377"}],"next":null,"choices":[{"beats":[{"id":"L380"},{"id":"L382"},{"id":"L384"},{"id":"L386"},{"id":"L388"},{"id":"L390"},{"id":"L392"},{"id":"L394"},{"id":"L396"},{"id":"L398"}],"next":"G06","label":"直接爆发"},{"beats":[{"id":"L401"},{"id":"L403"},{"id":"L405"},{"id":"L407"},{"id":"L409"}],"next":"G06","label":"回避"}]},"G06":{"beats":[{"id":"L412"},{"id":"L414"},{"id":"L416"},{"id":"L418"},{"id":"L420"},{"id":"L422"},{"id":"L424"},{"id":"L426"},{"id":"L428"}],"next":null,"choices":[{"beats":[{"id":"L431"},{"id":"L433"},{"id":"L435"},{"id":"L437"},{"id":"L439"}],"next":"END","label":"投身考研大军，追求更深厚的学术底蕴"},{"beats":[{"id":"L442"},{"id":"L444"},{"id":"L446"},{"id":"L448"},{"id":"L450"}],"next":"END","label":"准备踏入职场，在实战中积累经验"}]},"END":{"beats":[{"id":"L452"},{"id":"L454"},{"id":"L456"},{"id":"L458"},{"id":"L460"},{"id":"L462"}],"next":null}},"sections":[{"title":"录取通知书"},{"title":"宿舍里的第一道难题"},{"title":"街舞社来敲门"},{"title":"高数课和周末"},{"title":"从操场到冬训"},{"title":"爱情三十六计"},{"title":"牵手成功"},{"title":"广州，我来了"},{"title":"新宿舍，新舍友"},{"title":"舍友的目光"},{"title":"会议室的门开了"},{"title":"公告栏与十字路口"}],"cues":[{"id":"L003","section":1,"row":2,"speaker":"旁白","text":"闷热的午后伴随着虫鸣的躁动，你舟车劳顿6个小时，终于来到了这所“心仪的大学”。","background":"B07","music":"","se":"S09","seEndRow":3,"voice":"V033","portraits":[],"gain":0,"fadeMs":650,"seGain":0.11},{"id":"L005","section":1,"row":3,"speaker":"旁白","text":"你驻足仰望，阳光把“明德敏学，笃行致远”的校训照得很亮。","background":"B15","music":"M06","se":"","seEndRow":null,"voice":"V034","portraits":[],"gain":0.14,"fadeMs":1500},{"id":"L007","section":1,"row":4,"speaker":"旁白","text":"攥紧大大小小的行李，看着身边兴奋拍照的新生，你耳边好像又响起高三深夜笔尖划过纸张的声音。","background":"B07","music":"M06","se":"S11","seEndRow":4,"voice":"V035","portraits":[],"gain":0.08,"fadeMs":650,"seGain":0.19},{"id":"L009","section":1,"row":5,"speaker":"旁白","text":"你叫易融鑫，作为理科生，你的高三是被数字和定理填满的。","background":"B39","music":"M05","se":"","seEndRow":null,"voice":"V036","portraits":["P02"],"gain":0.22,"fadeMs":650},{"id":"L011","section":1,"row":6,"speaker":"旁白","text":"而你的目标，从来不是广东金融学院。","background":"B39","music":"M05","se":"","seEndRow":null,"voice":"V037","portraits":["P02"],"gain":0.22,"fadeMs":650},{"id":"L013","section":1,"row":7,"speaker":"旁白","text":"高考前一晚，你把双一流大学的招生简章压在枕头下，连做梦都梦到自己走进了那座刻着校徽的大门。","background":"B09","music":"M05","se":"","seEndRow":null,"voice":"V038","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L015","section":1,"row":8,"speaker":"旁白","text":"查志愿结果那天，客厅的风扇转得嗡嗡响。","background":"B29","music":"M05","se":"S06","seEndRow":13,"voice":"V039","portraits":[],"gain":0.22,"fadeMs":650,"seGain":0.08},{"id":"L017","section":1,"row":9,"speaker":"旁白","text":"前几天查完成绩后，你反复核对过了位次，抱着最后一丝期待填了双一流大学，后面跟着几所保底院校，广东金融学院是母亲反复叮嘱才加上的。","background":"B29","music":"M05","se":"","seEndRow":null,"voice":"V040","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L019","section":1,"row":10,"speaker":"旁白","text":"当屏幕上跳出 “录取院校：广东金融学院” 的字样时……","background":"B29","music":"M03","se":"","seEndRow":null,"voice":"V041","portraits":[],"gain":0.22,"fadeMs":1500,"afterVoice":"heart"},{"id":"L021","section":1,"row":11,"speaker":"母亲","text":"哎呀！这学校也挺好的，专业可比学校重要啊，计算机专业现在热门，毕业好找工作嘛。","background":"B29","music":"","se":"","seEndRow":null,"voice":"V089","portraits":[],"gain":0,"fadeMs":650},{"id":"L023","section":1,"row":12,"speaker":"父亲","text":"你妈说得对！还是稳妥最重要，你以后在广州读书也方便啊。","background":"B29","music":"","se":"","seEndRow":null,"voice":"V095","portraits":[],"gain":0,"fadeMs":650},{"id":"L025","section":1,"row":13,"speaker":"旁白","text":"只有你，沉默不语。","background":"B29","music":"","se":"","seEndRow":null,"voice":"V001","portraits":[],"gain":0,"fadeMs":650},{"id":"L027","section":1,"row":14,"speaker":"旁白","text":"录取通知书寄来那天，红色信封烫着金色校徽，你拆开看了一眼就塞进了抽屉，和那张招生简章叠在一起。","background":"B25","music":"","se":"","seEndRow":null,"voice":"V002","portraits":[],"gain":0,"fadeMs":650},{"id":"L029","section":1,"row":15,"speaker":"旁白","text":"这里不是你拼尽全力想去的地方，却是你不得不踏上的新旅程。","background":"B15","music":"","se":"","seEndRow":null,"voice":"V004","portraits":[],"gain":0,"fadeMs":650},{"id":"L031","section":1,"row":16,"speaker":"旁白","text":"燥热的空气把你拉回现实中。你拖包带箱地滞行，向那间未知的宿舍走去。","background":"B28","music":"M06","se":"S05","seEndRow":17,"voice":"V005","portraits":[],"gain":0.22,"fadeMs":650,"seGain":0.065},{"id":"L033","section":1,"row":17,"speaker":"易融鑫","text":"该往前走了。","background":"B11","music":"M06","se":"","seEndRow":null,"voice":"V108","portraits":["P02"],"gain":0.22,"fadeMs":650},{"id":"L035","section":1,"row":18,"speaker":"旁白","text":"顺利拿到钥匙后，你站在门口，沉重又紧张地叹了口气，推开门会是什么样呢…","background":"B11","music":"M06","se":"","seEndRow":null,"voice":"V006","portraits":["P02"],"gain":0.22,"fadeMs":650},{"id":"L037","section":1,"row":19,"speaker":"旁白","text":"莫兰迪色调的衣橱桌子和舒适的布局就好像在抚慰你沉重的心情。","background":"B10","music":"","se":"","seEndRow":null,"voice":"V007","portraits":[],"gain":0,"fadeMs":650},{"id":"L039","section":1,"row":20,"speaker":"易融鑫","text":"就这样吧，开始我新的一页！","background":"B10","music":"","se":"","seEndRow":null,"voice":"V085","portraits":["P02"],"gain":0,"fadeMs":650},{"id":"L041","section":2,"row":21,"speaker":"旁白","text":"几天后......你就遇到了大学生活的第一个难题","background":"B12","music":"","se":"S10","seEndRow":22,"voice":"","portraits":[],"gain":0,"fadeMs":650,"seGain":0.11},{"id":"L043","section":2,"row":22,"speaker":"旁白","text":"你发现自己与三个舍友的生活习惯大不相同，每晚想要早睡时却总被其他三个晚睡的舍友吵醒。","background":"B12","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L046","section":2,"row":23,"speaker":"旁白","text":"朋友鼓励你，要勇于去交流，相处是需要磨合的；父母说，学会交流是成长的第一步。","background":"B30","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650,"delay":5000},{"id":"L051","section":2,"row":24,"speaker":"易融鑫","text":"（支支吾吾）朱...朱姐，我...想换宿舍。","background":"B38","music":"","se":"","seEndRow":null,"voice":"V084","portraits":["P02"],"gain":0,"fadeMs":650},{"id":"L053","section":2,"row":25,"speaker":"辅导员·朱姐","text":"（一脸疑惑）为什么呢？发生什么事情了吗？","background":"B38","music":"","se":"","seEndRow":null,"voice":"V087","portraits":[],"gain":0,"fadeMs":650},{"id":"L055","section":2,"row":26,"speaker":"易融鑫","text":"（不好意思）我跟我的舍友生活习惯很不一样，她们太晚睡了。","background":"B38","music":"","se":"","seEndRow":null,"voice":"V056","portraits":["P02"],"gain":0,"fadeMs":650},{"id":"L057","section":2,"row":27,"speaker":"辅导员·朱姐","text":"孩子，学会交流是成为成年人的第一步，我相信你一定可以很好解决这个问题的！","background":"B38","music":"","se":"","seEndRow":null,"voice":"V088","portraits":[],"gain":0,"fadeMs":650},{"id":"L059","section":2,"row":28,"speaker":"旁白","text":"你垂头丧气地走出行政楼，思考着应该怎么和舍友沟通。","background":"B11","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L065","section":2,"row":29,"speaker":"易融鑫","text":"啊啊啊！！！","background":"B31","music":"","se":"","seEndRow":null,"voice":"V048","portraits":[],"gain":0,"fadeMs":650},{"id":"L067","section":2,"row":30,"speaker":"杨幂","text":"你没事吧？","background":"B12","music":"","se":"","seEndRow":null,"voice":"V024","portraits":["P03"],"gain":0,"fadeMs":650},{"id":"L069","section":2,"row":31,"speaker":"舍友·林知夏","text":"有啥事不能好好说吗，吓死我了。","background":"B12","music":"","se":"","seEndRow":null,"voice":"V044","portraits":["P06"],"gain":0,"fadeMs":650},{"id":"L071","section":2,"row":32,"speaker":"舍友·安屿","text":"对呀，好好说嘛。","background":"B12","music":"","se":"","seEndRow":null,"voice":"V059","portraits":["P04"],"gain":0,"fadeMs":650},{"id":"L073","section":2,"row":33,"speaker":"舍友·云岫","text":"你们俩别说啦，鑫鑫你跟我们说一下怎么了呗，大家一起好好商量。","background":"B12","music":"","se":"","seEndRow":null,"voice":"V058","portraits":["P09"],"gain":0,"fadeMs":650},{"id":"L076","section":2,"row":34,"speaker":"旁白","text":"在谈论过程中，你发现大家其实都很好说话，事情得到了完美解决。","background":"B12","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L079","section":3,"row":35,"speaker":"旁白","text":"一天晚上，各种社团与组织的招新开始扫楼。","background":"B12","music":"","se":"S10","seEndRow":35,"voice":"","portraits":[],"gain":0,"fadeMs":650,"seGain":0.11},{"id":"L081","section":3,"row":36,"speaker":"旁白","text":"街舞社社长宋时微带着两名学姐敲了敲门。","background":"B12","music":"","se":"S01","seEndRow":36,"voice":"","portraits":[],"gain":0,"fadeMs":650,"seGain":0.34},{"id":"L083","section":3,"row":37,"speaker":"旁白","text":"靠近门边的林知夏打开了门。","background":"B12","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L085","section":3,"row":38,"speaker":"社长·宋时微","text":"（一脸热情）学妹们好呀！街舞社招新有兴趣了解一下嘛，我们今年扩招哦！","background":"B12","music":"","se":"","seEndRow":null,"voice":"V083","portraits":["P07"],"gain":0,"fadeMs":650},{"id":"L087","section":3,"row":39,"speaker":"旁白","text":"其他三个舍友摇了摇头，不好意思学姐！我们加入别的社团了哦！","background":"B12","music":"","se":"","seEndRow":null,"voice":"V003","portraits":["P06","P04","P09"],"gain":0,"fadeMs":650},{"id":"L089","section":3,"row":40,"speaker":"旁白","text":"而对于一直想学街舞的你来说，你很想加入，但又怕不能规划好学习与兴趣的时间。","background":"B12","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L091","section":3,"row":41,"speaker":"旁白","text":"看着三个舍友都加入了别的社团，学姐马上就要离开了，你很犹豫。","background":"B12","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L094","section":3,"row":42,"speaker":"旁白","text":"第二天，你准时参加了面试，由于今年街舞社扩招，你很顺利地加入了街舞社。","background":"B37","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L097","section":3,"row":43,"speaker":"旁白","text":"正当知夏要关寝室门时，突然......","background":"B12","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L099","section":3,"row":44,"speaker":"社长·宋时微","text":"学妹，我看你有点心动啊，不再考虑考虑？心动！不如行动！","background":"B12","music":"","se":"","seEndRow":null,"voice":"V070","portraits":["P07"],"gain":0,"fadeMs":650},{"id":"L101","section":3,"row":45,"speaker":"社长·宋时微","text":"（立马补充）我社可不是寻常舞社，个个足下功夫了得！","background":"B12","music":"","se":"","seEndRow":null,"voice":"V064","portraits":["P07"],"gain":0,"fadeMs":650},{"id":"L103","section":3,"row":46,"speaker":"社长·宋时微","text":"师妹真不愿随我吗！","background":"B12","music":"","se":"","seEndRow":null,"voice":"V098","portraits":["P07"],"gain":0,"fadeMs":650},{"id":"L105","section":3,"row":47,"speaker":"易融鑫","text":"（再也按捺不住了）那还说啥，师姐，我从你了！","background":"B12","music":"M06","se":"","seEndRow":null,"voice":"V078","portraits":["P02"],"gain":0.22,"fadeMs":650},{"id":"L107","section":3,"row":48,"speaker":"旁白","text":"第二天，你准时参加了面试，由于今年街舞社扩招，你很顺利地加入了街舞社。","background":"B37","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L110","section":4,"row":49,"speaker":"旁白","text":"加入了街舞社让你兴奋了很多天，你常常在没课的时候到舞蹈室练习，却又因此就落下了学习。","background":"B37","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L112","section":4,"row":50,"speaker":"旁白","text":"又是一节高数课，望着厚厚的高数教材和老师在黑板上写的天书，你......","background":"B40","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L115","section":4,"row":51,"speaker":"旁白","text":"你努力地跟上老师的节奏，课上不懂的就问deepseek，对待别的科目也很认真，多次受到了老师的表扬。","background":"B40","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L117","section":4,"row":52,"speaker":"旁白","text":"周末到了，看着老师布置的作业和同学出去玩的邀请，你陷入了沉思......","background":"B01","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L120","section":4,"row":53,"speaker":"旁白","text":"先苦后甜！作业交得及时，玩得也开心！","background":"B02","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L123","section":4,"row":54,"speaker":"旁白","text":"周六玩疯了，忘记了写作业。","background":"B08","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L125","section":4,"row":55,"speaker":"老师","text":"课业乃学生本分，你竟视若儿戏？！","background":"B40","music":"","se":"","seEndRow":null,"voice":"V109","portraits":[],"gain":0,"fadeMs":650},{"id":"L127","section":4,"row":56,"speaker":"旁白","text":"你不想让老师失望，迅速补交了作业，心里暗暗发誓以后先把作业完成了再玩个够。","background":"B03","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L130","section":4,"row":57,"speaker":"旁白","text":"你越来越跟不上老师的节奏，每次想补的时候却无从下手，干脆放弃，成绩一落千丈。","background":"B40","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L132","section":4,"row":58,"speaker":"旁白","text":"周末到了，看着老师布置的作业和同学出去玩的邀请，你陷入了沉思......","background":"B01","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L135","section":4,"row":59,"speaker":"旁白","text":"你痛苦地补完了高数第一章的内容，内心却很愉悦，暗下决心以后要认真听课！","background":"B03","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L138","section":4,"row":60,"speaker":"旁白","text":"不会的依旧不会，你因为没交作业被老师训斥。","background":"B40","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L140","section":4,"row":61,"speaker":"旁白","text":"想到以后得挂科重修，你不得不在课上好好听讲，作业也开始认真对待。","background":"B40","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L143","section":5,"row":62,"speaker":"旁白","text":"在学习的过程中，你发现课程其实很有意思，还激发了学习的斗志！","background":"B05","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L145","section":5,"row":63,"speaker":"旁白","text":"时间来到了11月上旬","background":"B27","music":"","se":"S05","seEndRow":64,"voice":"","portraits":[],"gain":0,"fadeMs":650,"seGain":0.065},{"id":"L147","section":5,"row":64,"speaker":"旁白","text":"烦人的体测让你很懊恼，你在高中一直逃体育课，但是没人告诉你大学也要体测！","background":"B32","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L149","section":5,"row":65,"speaker":"体育老师","text":"体测占体育成绩的大部分成绩，女生800米要跑4'20才及格。","background":"B32","music":"","se":"","seEndRow":null,"voice":"V016","portraits":["P01"],"gain":0,"fadeMs":650},{"id":"L151","section":5,"row":66,"speaker":"易融鑫","text":"（心想）这不完了吗！老娘高中得少跑别人一圈才能跑4'20！","background":"B32","music":"","se":"","seEndRow":null,"voice":"V061","portraits":["P02"],"gain":0,"fadeMs":650},{"id":"L154","section":5,"row":67,"speaker":"旁白","text":"你照着小红书上的教程一步步练习，为此还特地买了一双跑步鞋。","background":"B33","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L157","section":5,"row":68,"speaker":"旁白","text":"日子一天天过去，距离体测的日子越来越近了。","background":"B12","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L159","section":5,"row":69,"speaker":"旁白","text":"你看着舍友们常常组团去跑步，心里越来越焦虑。","background":"B32","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L161","section":5,"row":70,"speaker":"旁白","text":"在舍友的劝说下，你决定跟她们一起去跑步。","background":"B32","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L163","section":5,"row":71,"speaker":"旁白","text":"尽管开始很艰难，但慢慢地，跑步时间一步步地缩短，让你喜欢上了跑步。","background":"B33","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L166","section":5,"row":72,"speaker":"旁白","text":"体测这天，跑800m的时间终于从5'35缩短到4'15，如你所愿。","background":"B32","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L168","section":5,"row":73,"speaker":"旁白","text":"你的学业蒸蒸日上，体能也得到了强化。期末考试你的绩点平均达到了3.0。","background":"B05","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L170","section":5,"row":74,"speaker":"旁白","text":"很快，迎来了为期14天的冬训。","background":"B27","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L172","section":5,"row":75,"speaker":"教官","text":"你们每个班都得准备节目啊，这关乎你们班的集体荣誉。","background":"B27","music":"","se":"","seEndRow":null,"voice":"V031","portraits":[],"gain":0,"fadeMs":650},{"id":"L174","section":5,"row":76,"speaker":"旁白","text":"（看到大家都没人要表演）你犹豫了。","background":"B27","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L178","section":5,"row":77,"speaker":"旁白","text":"在大家都沉默的时候，突然......","background":"B27","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L180","section":5,"row":78,"speaker":"安屿","text":"教官！我们鑫鑫想一展舞姿！","background":"B27","music":"","se":"","seEndRow":null,"voice":"V010","portraits":["P04"],"gain":0,"fadeMs":650},{"id":"L182","section":5,"row":79,"speaker":"教官","text":"（掌声雷动）年轻人！有勇气！好好准备一下！（大拇指）","background":"B27","music":"","se":"applause","seEndRow":79,"voice":"V066","portraits":[],"gain":0,"fadeMs":650,"seGain":0.48,"voiceLeadMs":690},{"id":"L184","section":5,"row":80,"speaker":"易融鑫","text":"（看着安屿贱兮兮的样子）好啊你，你给我等着！","background":"B27","music":"","se":"","seEndRow":null,"voice":"V027","portraits":["P02"],"gain":0,"fadeMs":650},{"id":"L187","section":6,"row":81,"speaker":"旁白","text":"练了一学期的街舞你已经颇有经验，上台很自信也很成功地完成表演。","background":"B37","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L189","section":6,"row":82,"speaker":"旁白","text":"在你沉浸表演的过程中，散步经过舞台的陈寻学长已经深深被你的舞姿吸引，他，一直在等待你下台。","background":"B37","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L191","section":6,"row":83,"speaker":"旁白","text":"看到你下台之后，他快步向你走去。","background":"B27","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L193","section":6,"row":84,"speaker":"陈寻","text":"学妹，你跳舞跳的好厉害呀！","background":"B27","music":"","se":"","seEndRow":null,"voice":"V111","portraits":["P08"],"gain":0,"fadeMs":650},{"id":"L195","section":6,"row":85,"speaker":"易融鑫","text":"（谦虚）哈哈，没有没有，我也就学了一学期而已。","background":"B27","music":"","se":"","seEndRow":null,"voice":"V093","portraits":["P02"],"gain":0,"fadeMs":650},{"id":"L197","section":6,"row":86,"speaker":"陈寻","text":"那也跳得很厉害了！自我介绍一下，我是学校声乐部部长，可不可以...加个微信呀?","background":"B27","music":"","se":"","seEndRow":null,"voice":"V114","portraits":["P08"],"gain":0,"fadeMs":650},{"id":"L200","section":6,"row":87,"speaker":"易融鑫","text":"（匆匆加完）学长那我先走啦，我还得归队呢！","background":"B27","music":"","se":"","seEndRow":null,"voice":"V060","portraits":["P02"],"gain":0,"fadeMs":650},{"id":"L202","section":6,"row":88,"speaker":"旁白","text":"加上微信后，陈寻每天有大事小事都和你分享，常常在你下课后给你准备小点心。","background":"B34","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L204","section":6,"row":89,"speaker":"旁白","text":"你感到疑惑的同时，又对他产生了别样的情愫。","background":"B34","music":"M08","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0.14,"fadeMs":1500},{"id":"L206","section":6,"row":90,"speaker":"旁白","text":"他长得帅，会唱歌，又体贴，犹豫了很久，你还是决定主动问问陈寻。","background":"B34","music":"M08","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0.14,"fadeMs":650},{"id":"L208","section":6,"row":91,"speaker":"易融鑫","text":"学长，你为什么对我这么好？","background":"B34","music":"M08","se":"","seEndRow":null,"voice":"V019","portraits":[],"gain":0.14,"fadeMs":650},{"id":"L210","section":6,"row":92,"speaker":"陈寻","text":"（秒回）这句话我准备了很久，终于可以发给你了！","background":"B34","music":"M08","se":"","seEndRow":null,"voice":"V112","portraits":[],"gain":0.14,"fadeMs":650},{"id":"L212","section":6,"row":93,"speaker":"陈寻","text":"融鑫，其实在我见到你的第一眼，我就心动了。","background":"B34","music":"M08","se":"","seEndRow":null,"voice":"V106","portraits":[],"gain":0.14,"fadeMs":650},{"id":"L214","section":6,"row":94,"speaker":"陈寻","text":"我不是一个擅长表达的人，所以只能用这种方式让你知道，我喜欢你！","background":"B34","music":"M08","se":"","seEndRow":null,"voice":"V075","portraits":[],"gain":0.14,"fadeMs":650},{"id":"L217","section":6,"row":95,"speaker":"陈寻","text":"是这样的，我们声乐部下个月要办一场路演，现在缺位跳舞的同学，你愿意来吗，参加路演的话可以得0.5文体学分哦！","background":"B27","music":"","se":"","seEndRow":null,"voice":"V086","portraits":["P08"],"gain":0,"fadeMs":650},{"id":"L219","section":6,"row":96,"speaker":"旁白","text":"其实陈寻心里知道，这只是他想加易融鑫的理由而已，根本不存在什么路演。","background":"B27","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L221","section":6,"row":97,"speaker":"旁白","text":"可是你毕竟是新生蛋子，经不住学分的诱惑。","background":"B27","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L223","section":6,"row":98,"speaker":"易融鑫","text":"好！那后续有什么安排麻烦学长通知我！我先归队了！","background":"B27","music":"","se":"","seEndRow":null,"voice":"V043","portraits":["P02"],"gain":0,"fadeMs":650},{"id":"L225","section":6,"row":99,"speaker":"旁白","text":"加上微信后，陈寻每天大事小事都和你分享，经常在你下训的时候给你准备小点心，闭口不提路演的事。","background":"B35","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L227","section":6,"row":100,"speaker":"旁白","text":"你感到疑惑的同时，又对他产生了别样的情愫。","background":"B35","music":"M08","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0.14,"fadeMs":1500},{"id":"L229","section":6,"row":101,"speaker":"旁白","text":"他长得帅，会唱歌，又体贴。犹豫了很久，你决定主动问问他。","background":"B35","music":"M08","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0.14,"fadeMs":650},{"id":"L231","section":6,"row":102,"speaker":"易融鑫","text":"学长，你之前不是说有路演需要我吗？","background":"B35","music":"M08","se":"","seEndRow":null,"voice":"V110","portraits":[],"gain":0.14,"fadeMs":650},{"id":"L233","section":6,"row":103,"speaker":"陈寻","text":"对不起，我说谎了，其实并不存在路演，我...就是因为想加你微信才编了那个理由。","background":"B35","music":"M08","se":"","seEndRow":null,"voice":"V062","portraits":[],"gain":0.14,"fadeMs":650},{"id":"L235","section":6,"row":104,"speaker":"陈寻","text":"对不起，我只想让你知道...我喜欢你！","background":"B35","music":"M08","se":"","seEndRow":null,"voice":"V063","portraits":[],"gain":0.14,"fadeMs":650},{"id":"L237","section":6,"row":105,"speaker":"旁白","text":"尽管你感到有些不爽，但被他表白的那一瞬间，你还是有些心动。","background":"B35","music":"M08","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0.14,"fadeMs":650},{"id":"L240","section":7,"row":106,"speaker":"陈寻","text":"你，愿意做我女朋友吗？","background":"B35","music":"M08","se":"","seEndRow":null,"voice":"V028","portraits":[],"gain":0.14,"fadeMs":650},{"id":"L242","section":7,"row":107,"speaker":"旁白","text":"（心脏乱跳）你终于到了学业爱情双丰收的时候了吗？！","background":"B35","music":"M08","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0.14,"fadeMs":650},{"id":"L244","section":7,"row":108,"speaker":"易融鑫","text":"（强装镇定）那好吧！其实，我也喜欢你！","background":"B35","music":"M08","se":"","seEndRow":null,"voice":"V077","portraits":[],"gain":0.14,"fadeMs":650},{"id":"L246","section":7,"row":109,"speaker":"旁白","text":"就这样，你和陈寻幸福地度过了大一下学期，你们依偎着地身影，出现在了校园的每个角落。","background":"B34","music":"M08","se":"","seEndRow":null,"voice":"","portraits":[],"slides":["B34","B35","B36"],"gain":0.14,"fadeMs":650},{"id":"L248","section":7,"row":110,"speaker":"旁白","text":"不过幸福的时间总是很快，陈寻即将回到广州校区。","background":"B36","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L250","section":7,"row":111,"speaker":"易融鑫","text":"宝宝，我们要异地恋一年了，你说我们会分开吗？","background":"B36","music":"","se":"","seEndRow":null,"voice":"V068","portraits":["P02"],"gain":0,"fadeMs":650},{"id":"L252","section":7,"row":112,"speaker":"陈寻","text":"当然不会呀，我们会一直在一起的！","background":"B36","music":"","se":"","seEndRow":null,"voice":"V069","portraits":["P08"],"gain":0,"fadeMs":650},{"id":"L254","section":7,"row":113,"speaker":"易融鑫","text":"（委屈）那我们要每天都保持联系！","background":"B36","music":"","se":"","seEndRow":null,"voice":"V091","portraits":["P02"],"gain":0,"fadeMs":650},{"id":"L256","section":7,"row":114,"speaker":"陈寻","text":"嗯！一定会的！","background":"B36","music":"","se":"","seEndRow":null,"voice":"V047","portraits":["P08"],"gain":0,"fadeMs":650},{"id":"L258","section":7,"row":115,"speaker":"旁白","text":"大二刚开始，你和陈寻分居两地，却每天都分享着对方的日常。","background":"B12","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L260","section":7,"row":116,"speaker":"旁白","text":"可是，临近寒假了，往往是你主动给他发消息，他的回复也变得敷衍。","background":"B04","music":"M03","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0.14,"fadeMs":650},{"id":"L262","section":7,"row":117,"speaker":"易融鑫","text":"ber...哥们,你把女朋友忘了吗？！","background":"B04","music":"M03","se":"","seEndRow":null,"voice":"V071","portraits":[],"gain":0.14,"fadeMs":650},{"id":"L264","section":7,"row":118,"speaker":"陈寻","text":"哎呀宝宝，最近在忙元旦晚会，对不起嘛！","background":"B04","music":"M03","se":"","seEndRow":null,"voice":"V045","portraits":[],"gain":0.14,"fadeMs":650},{"id":"L266","section":7,"row":119,"speaker":"易融鑫","text":"行吧，下不为例！","background":"B04","music":"M03","se":"","seEndRow":null,"voice":"V012","portraits":[],"gain":0.14,"fadeMs":650},{"id":"L268","section":7,"row":120,"speaker":"旁白","text":"尽管陈寻没再有任何异常的行为，但你心里总是空空的。不知道是不是因为地理距离的原因，你感觉和他渐行渐远。","background":"B04","music":"M03","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0.14,"fadeMs":650},{"id":"L270","section":7,"row":121,"speaker":"旁白","text":"但是很快就要到大三了，你终于可以转到广州校区，结束异地恋。","background":"B07","music":"M03","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0.14,"fadeMs":650},{"id":"L272","section":7,"row":122,"speaker":"易融鑫","text":"只要转过去就不会有这种怪怪的感觉了吧...嗯！一定是的！","background":"B07","music":"M03","se":"","seEndRow":null,"voice":"V073","portraits":["P02"],"gain":0.14,"fadeMs":650},{"id":"L275","section":8,"row":123,"speaker":"旁白","text":"结束了两年清远校区的惬意生活，开学一大早你就乘上了前往广州校区的大巴。","background":"B21","music":"","se":"S12","seEndRow":125,"voice":"","portraits":[],"gain":0,"fadeMs":650,"seGain":0.11},{"id":"L277","section":8,"row":124,"speaker":"旁白","text":"临近中午，你拖着行李箱站在广州校区大门前，此时龙眼洞的喧嚣与清远环城东路的宁静形成鲜明对比。","background":"B22","music":"M06","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0.14,"fadeMs":650},{"id":"L279","section":8,"row":125,"speaker":"易融鑫","text":"从山清水秀到都市丛林，广州！我来了！","background":"B22","music":"M06","se":"","seEndRow":null,"voice":"","portraits":["P02"],"gain":0.14,"fadeMs":650},{"id":"L281","section":8,"row":126,"speaker":"旁白","text":"（低头一看）是陈寻打来的电话。","background":"B22","music":"M06","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0.14,"fadeMs":650},{"id":"L283","section":8,"row":127,"speaker":"陈寻","text":"你到了吗，到了的话我现在去校门接你，我带你去新宿舍！","background":"B22","music":"","se":"","seEndRow":null,"voice":"V020","portraits":[],"gain":0,"fadeMs":650},{"id":"L286","section":8,"row":128,"speaker":"易融鑫","text":"我先自己回宿舍收拾下行李吧，晚上化完妆再和你见面好不好呀！","background":"B22","music":"","se":"","seEndRow":null,"voice":"V030","portraits":[],"gain":0,"fadeMs":650},{"id":"L289","section":8,"row":129,"speaker":"易融鑫","text":"我好饿啊，我们先去食堂吃饭吧！","background":"B22","music":"","se":"","seEndRow":null,"voice":"V029","portraits":[],"gain":0,"fadeMs":650},{"id":"L291","section":8,"row":130,"speaker":"旁白","text":"不一会，陈寻便出现在了你的面前，他接过了你背上的大背包。","background":"B22","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L293","section":8,"row":131,"speaker":"陈寻","text":"（一脸得意）我现在对广州可是轻车熟路，这一年我已经摸透了所有好吃好玩的地方了！","background":"B22","music":"","se":"","seEndRow":null,"voice":"V080","portraits":["P08"],"gain":0,"fadeMs":650},{"id":"L295","section":8,"row":132,"speaker":"旁白","text":"广州校区的食堂的确比清远丰富多了，你和陈寻坐在落地窗边吃饭。听着他滔滔不绝地讲述这一年在广州的经历，突然......","background":"B20","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L298","section":8,"row":133,"speaker":"陈寻","text":"我...我今晚没法陪你，部门要开会。","background":"B22","music":"","se":"","seEndRow":null,"voice":"V074","portraits":["P08"],"gain":0,"fadeMs":650},{"id":"L300","section":8,"row":134,"speaker":"旁白","text":"你察觉到陈寻的语气中有些慌张。","background":"B22","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L303","section":8,"row":135,"speaker":"易融鑫","text":"什么会这么重要？你不知道我今天开学？连约会的时间都没有吗？","background":"B22","music":"","se":"","seEndRow":null,"voice":"V015","portraits":["P02"],"gain":0,"fadeMs":650},{"id":"L305","section":8,"row":136,"speaker":"陈寻","text":"真的是社团紧急会议，关乎年度评优，我是部长必须在场……","background":"B22","music":"","se":"","seEndRow":null,"voice":"V099","portraits":["P08"],"gain":0,"fadeMs":650},{"id":"L307","section":8,"row":137,"speaker":"易融鑫","text":"唉，行吧行吧，那你今晚开会完要和我去外边转一圈！","background":"B22","music":"","se":"","seEndRow":null,"voice":"V107","portraits":["P02"],"gain":0,"fadeMs":650},{"id":"L310","section":8,"row":138,"speaker":"易融鑫","text":"哟，陈部长这么忙，是开会，还是约会啊？","background":"B22","music":"","se":"","seEndRow":null,"voice":"V067","portraits":["P02"],"gain":0,"fadeMs":650},{"id":"L312","section":8,"row":139,"speaker":"陈寻","text":"你......你别胡说！就是普通工作会议！","background":"B22","music":"","se":"","seEndRow":null,"voice":"V017","portraits":["P08"],"gain":0,"fadeMs":650},{"id":"L314","section":8,"row":140,"speaker":"易融鑫","text":"好好好，我乱说的啦，你今晚开完会记得告诉我哦，你带我去外面转一圈！","background":"B22","music":"","se":"","seEndRow":null,"voice":"V014","portraits":["P02"],"gain":0,"fadeMs":650},{"id":"L317","section":8,"row":141,"speaker":"易融鑫","text":"好吧，那你帮我把行李搬到宿舍吧！你今晚开完会记得告诉我哦，你带我去外面转一圈！","background":"B22","music":"","se":"","seEndRow":null,"voice":"V057","portraits":["P02"],"gain":0,"fadeMs":650},{"id":"L320","section":9,"row":142,"speaker":"陈寻","text":"啊？好...好吧，但是可能会开得比较晚。","background":"B22","music":"","se":"","seEndRow":null,"voice":"V046","portraits":["P08"],"gain":0,"fadeMs":650},{"id":"L322","section":9,"row":143,"speaker":"旁白","text":"你没有在这个话题上逗留，挥挥手让陈寻带路，回宿舍收拾行李。","background":"B20","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L324","section":9,"row":144,"speaker":"旁白","text":"你跟着陈寻来到了一座外墙斑驳的楼房前。","background":"B41","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L326","section":9,"row":145,"speaker":"易融鑫","text":"......我靠。","background":"B41","music":"","se":"","seEndRow":null,"voice":"V081","portraits":["P02"],"gain":0,"fadeMs":650},{"id":"L328","section":9,"row":146,"speaker":"旁白","text":"一向文明的你不受控制地说出了国粹。","background":"B41","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L330","section":9,"row":147,"speaker":"旁白","text":"和清远校区的豪华四人间宿舍比，这简直像掉进了猪圈。","background":"B41","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L332","section":9,"row":148,"speaker":"旁白","text":"你攥着宿管给的钥匙，停在宿舍门口深吸了一口气，推开门。","background":"B41","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L334","section":9,"row":149,"speaker":"旁白","text":"已经到宿舍的舍友齐刷刷地回过头看着你，你看了一眼，都不是原来班里的同学。","background":"B41","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L337","section":9,"row":150,"speaker":"易融鑫","text":"大家好！我是易融鑫，接下来两年我们就一块过日子啦！","background":"B41","music":"","se":"","seEndRow":null,"voice":"V055","portraits":["P02"],"gain":0,"fadeMs":650},{"id":"L339","section":9,"row":151,"speaker":"张欣怡","text":"你好呀，我是人见人爱，花见花开，车见车爆胎的美少女张欣怡！","background":"B41","music":"","se":"","seEndRow":null,"voice":"V022","portraits":["P05"],"gain":0,"fadeMs":650},{"id":"L341","section":9,"row":152,"speaker":"旁白","text":"欣怡的话一下子让气氛轻松了许多，听了其她人介绍了自己之后，你感觉这是一个不错的宿舍。","background":"B41","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L344","section":9,"row":153,"speaker":"旁白","text":"室友张欣怡见你有些腼腆，主动和你打招呼。","background":"B41","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L346","section":9,"row":154,"speaker":"张欣怡","text":"你好呀，我是人见人爱，花见花开，车见车爆胎的美少女张欣怡！","background":"B41","music":"","se":"","seEndRow":null,"voice":"V022","portraits":["P05"],"gain":0,"fadeMs":650},{"id":"L348","section":9,"row":155,"speaker":"易融鑫","text":"刚下大巴，脑子有点转不过来，接下来两年还请大家多多关照！","background":"B41","music":"","se":"","seEndRow":null,"voice":"V032","portraits":["P02"],"gain":0,"fadeMs":650},{"id":"L351","section":10,"row":156,"speaker":"旁白","text":"陈寻在一旁默默地帮你收拾行李，但是你注意到几个舍友一直用余光看着他。","background":"B41","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L353","section":10,"row":157,"speaker":"旁白","text":"行李收拾完后，已经是傍晚了。","background":"B41","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L355","section":10,"row":158,"speaker":"旁白","text":"陈寻说他要去准备会议工作就先离开了，你和几个舍友约好一块到食堂吃饭。","background":"B41","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L357","section":10,"row":159,"speaker":"旁白","text":"路上，几个舍友终于憋不住了。","background":"B20","music":"","se":"S08","seEndRow":161,"voice":"","portraits":[],"gain":0,"fadeMs":650,"seGain":0.11},{"id":"L359","section":10,"row":160,"speaker":"张欣怡","text":"融鑫，之前没看出来，想不到你还认识声乐部部长呢！","background":"B20","music":"","se":"","seEndRow":null,"voice":"V105","portraits":["P05"],"gain":0,"fadeMs":650},{"id":"L361","section":10,"row":161,"speaker":"易融鑫","text":"哈哈，是呀，我们在一起快2年了。","background":"B20","music":"","se":"","seEndRow":null,"voice":"V049","portraits":["P02"],"gain":0,"fadeMs":650},{"id":"L363","section":10,"row":162,"speaker":"旁白","text":"晚饭吃完后，你和舍友逛着校园，傍晚的风带着一丝凉意。","background":"B17","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L365","section":10,"row":163,"speaker":"旁白","text":"聊着聊着，欣怡突然说道......","background":"B17","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L367","section":10,"row":164,"speaker":"张欣怡","text":"这第一天到广州，今晚不跟你男朋友约个会啊？","background":"B17","music":"","se":"","seEndRow":null,"voice":"V102","portraits":["P05"],"gain":0,"fadeMs":650},{"id":"L369","section":10,"row":165,"speaker":"旁白","text":"你不好意思地笑了笑，心里却已经想着如何跟他分享今天的趣事。","background":"B17","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L371","section":10,"row":166,"speaker":"旁白","text":"和舍友道别后，你早早地就在会议室门口等着他。","background":"B19","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L373","section":11,"row":167,"speaker":"旁白","text":"（开门声）过了一会，陈寻终于从会议室走了出来......和另一个女生。","background":"B19","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L375","section":11,"row":168,"speaker":"旁白","text":"女生的头靠在他肩膀上，两人有说有笑。","background":"B19","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L377","section":11,"row":169,"speaker":"旁白","text":"你看着陈寻和他身旁的女生，那个曾在清远陪伴着你，说“未来一起努力”的人，此刻眼神闪躲。","background":"B19","music":"","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0,"fadeMs":650},{"id":"L380","section":11,"row":170,"speaker":"陈寻","text":"你听我解释！她...她是我会议组的同事，我们...在讨论明天的工作安排。","background":"B19","music":"","se":"","seEndRow":null,"voice":"V021","portraits":["P08"],"gain":0,"fadeMs":650},{"id":"L382","section":11,"row":171,"speaker":"易融鑫","text":"讨论工作需要贴那么近吗？！陈寻，我不是傻子！","background":"B19","music":"","se":"","seEndRow":null,"voice":"V076","portraits":["P02"],"gain":0,"fadeMs":650},{"id":"L384","section":11,"row":172,"speaker":"易融鑫","text":"我们分手吧！","background":"B19","music":"","se":"","seEndRow":null,"voice":"V079","portraits":["P02"],"gain":0,"fadeMs":650},{"id":"L386","section":11,"row":173,"speaker":"旁白","text":"说完，你不再看他，转身跑开。泪水终于忍不住流了下来。沉默，是你为两年感情亲手画上的句号。","background":"B18","music":"M03","se":"S04","seEndRow":174,"voice":"","portraits":[],"gain":0.22,"fadeMs":650,"seGain":0.11},{"id":"L388","section":11,"row":174,"speaker":"旁白","text":"你一路跑回宿舍，用袖子胡乱擦掉眼泪。舍友们看到你红着眼圈，都吓了一跳，围上来安慰。","background":"B18","music":"M03","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L390","section":11,"row":175,"speaker":"张欣怡","text":"怎么了这是？跟陈寻吵架了？","background":"B18","music":"M03","se":"","seEndRow":null,"voice":"V072","portraits":["P05"],"gain":0.22,"fadeMs":650},{"id":"L392","section":11,"row":176,"speaker":"旁白","text":"你摇摇头，强扯出一个笑容。","background":"B18","music":"M03","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L394","section":11,"row":177,"speaker":"易融鑫","text":"没事，就是分手了。以后姐是自由人了！","background":"B18","music":"M03","se":"","seEndRow":null,"voice":"V092","portraits":["P02"],"gain":0.22,"fadeMs":650},{"id":"L396","section":11,"row":178,"speaker":"旁白","text":"那晚，深夜，你躺在床上。听着室友平稳的呼吸声，内心从翻江倒海逐渐归于平静。","background":"B18","music":"M03","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L398","section":11,"row":179,"speaker":"旁白","text":"你告诉自己，你认清他了，是时候专注自己了。","background":"B18","music":"M03","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L401","section":11,"row":180,"speaker":"陈寻","text":"她...她是我会议组的同事，我们......在讨论明天的工作安排！","background":"B19","music":"","se":"","seEndRow":null,"voice":"","portraits":["P08"],"gain":0,"fadeMs":650},{"id":"L403","section":11,"row":181,"speaker":"旁白","text":"你默默转身，当晚，你清空了所有与他相关的照片和聊天记录。","background":"B18","music":"M03","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L405","section":11,"row":182,"speaker":"旁白","text":"接下来的几天，你把自己埋在各种琐事里。","background":"B23","music":"M02","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L407","section":11,"row":183,"speaker":"旁白","text":"整理了从清远带来的书，熟悉了广州校区的每一个角落。","background":"B20","music":"M02","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L409","section":11,"row":184,"speaker":"旁白","text":"你用物理上的忙碌，来填满精神上的空洞。","background":"B20","music":"M02","se":"","seEndRow":null,"voice":"","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L412","section":12,"row":185,"speaker":"旁白","text":"就这样，日子一天天地过去。","background":"B16","music":"M02","se":"","seEndRow":null,"voice":"V065","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L414","section":12,"row":186,"speaker":"旁白","text":"大三的核心课程难度陡增，代码与论文成为日常，你的身影常常出现在深夜的图书馆或空旷的实验室。","background":"B16","music":"M02","se":"","seEndRow":null,"voice":"V054","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L416","section":12,"row":187,"speaker":"旁白","text":"你对着满屏报错的代码，揉了揉干涩的眼睛。","background":"B16","music":"M02","se":"","seEndRow":null,"voice":"V023","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L418","section":12,"row":188,"speaker":"易融鑫","text":"以前在清远，觉得考试及格就好。现在，好像不行了。","background":"B16","music":"M02","se":"","seEndRow":null,"voice":"V042","portraits":["P02"],"gain":0.22,"fadeMs":650},{"id":"L420","section":12,"row":189,"speaker":"旁白","text":"看着图书馆座无虚席，你常常会怀念起高三的日子。","background":"B16","music":"M02","se":"","seEndRow":null,"voice":"V097","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L422","section":12,"row":190,"speaker":"旁白","text":"在那段日子里，一切的努力都有所回报，可到了大学，努力不一定有回报。","background":"B23","music":"M02","se":"","seEndRow":null,"voice":"V051","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L424","section":12,"row":191,"speaker":"旁白","text":"临近大三暑假，身边越来越多的同学开始报名考研辅导班、参加实习，校园的空气里弥漫着焦虑。","background":"B20","music":"M02","se":"","seEndRow":null,"voice":"V013","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L426","section":12,"row":192,"speaker":"旁白","text":"你站在公告栏前，看着“考研冲刺班”和“名企校招”的海报并排贴在一起。","background":"B19","music":"M02","se":"","seEndRow":null,"voice":"V026","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L428","section":12,"row":193,"speaker":"易融鑫","text":"我的路，该往哪里走？","background":"B19","music":"M02","se":"","seEndRow":null,"voice":"V008","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L431","section":12,"row":194,"speaker":"旁白","text":"你戒掉了刷剧的习惯，生活变成宿舍、图书馆、食堂三点一线。","background":"B16","music":"M02","se":"","seEndRow":null,"voice":"V082","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L433","section":12,"row":195,"speaker":"旁白","text":"备考的日子孤独而漫长，但你却感到一种前所未有的清醒。","background":"B16","music":"M02","se":"","seEndRow":null,"voice":"V052","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L435","section":12,"row":196,"speaker":"旁白","text":"你不再是为了任何人的期望，而是在为自己的人生筑底。","background":"B17","music":"M02","se":"","seEndRow":null,"voice":"V018","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L437","section":12,"row":197,"speaker":"旁白","text":"在无数个疲惫的傍晚，你常常自问：这真的是你想要的吗？","background":"B17","music":"M02","se":"","seEndRow":null,"voice":"V050","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L439","section":12,"row":198,"speaker":"旁白","text":"没有答案，但你清楚，此刻的努力，是为了让未来有更多选择的权利。","background":"B17","music":"M02","se":"","seEndRow":null,"voice":"V094","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L442","section":12,"row":199,"speaker":"旁白","text":"你精心修改简历，海投，一次次奔赴在面试的路上。","background":"B19","music":"M02","se":"","seEndRow":null,"voice":"V101","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L444","section":12,"row":200,"speaker":"旁白","text":"经历过西装革履面试时紧张，也经历过被面试官尖锐问题问倒的窘迫。","background":"B20","music":"M02","se":"","seEndRow":null,"voice":"V103","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L446","section":12,"row":201,"speaker":"旁白","text":"每一次失败，都让你更清楚市场的需求和自己的差距。","background":"B20","music":"M02","se":"","seEndRow":null,"voice":"V090","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L448","section":12,"row":202,"speaker":"旁白","text":"当你终于拿到第一个offer时，心情异常平静。","background":"B24","music":"M02","se":"","seEndRow":null,"voice":"V009","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L450","section":12,"row":203,"speaker":"旁白","text":"你知道，这只是一个起点，真正的挑战，在踏入社会之后。","background":"B24","music":"M02","se":"","seEndRow":null,"voice":"V025","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L452","section":12,"row":204,"speaker":"旁白","text":"你独自一人，漫步在龙眼洞的街道上。","background":"B17","music":"M02","se":"S12","seEndRow":205,"voice":"V096","portraits":[],"gain":0.22,"fadeMs":650,"seGain":0.11},{"id":"L454","section":12,"row":205,"speaker":"旁白","text":"夕阳将你的影子拉得很长，渐渐把你拉入思绪...","background":"B17","music":"M02","se":"","seEndRow":null,"voice":"V053","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L456","section":12,"row":206,"speaker":"旁白","text":"你想起一年前的自己，那个因为被背叛而在深夜痛哭的女孩，此刻感觉已经如此遥远。","background":"B18","music":"M02","se":"","seEndRow":null,"voice":"V011","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L458","section":12,"row":207,"speaker":"旁白","text":"广州校区没有清远美，但它用它的拥挤和现实，就这样，逼着你一步一步长大了。","background":"B17","music":"M02","se":"","seEndRow":null,"voice":"V113","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L460","section":12,"row":208,"speaker":"旁白","text":"站在人来人往的十字路口，绿灯亮起，你朝着被光晕染得朦胧的前路，继续前行...","background":"B17","music":"M02","se":"","seEndRow":null,"voice":"V100","portraits":[],"gain":0.22,"fadeMs":650},{"id":"L462","section":12,"row":209,"speaker":"旁白","text":"至此，《广金风云录》终章封卷。　从今，《人生山海卷》由你挥毫。","background":"B17","music":"M02","se":"","seEndRow":null,"voice":"V104","portraits":[],"gain":0.22,"fadeMs":650}],"images":{"B01":"assets/B01.webp","B02":"assets/B02.webp","B03":"assets/B03.webp","B04":"assets/B04.webp","B05":"assets/B05.webp","B07":"assets/B07.webp","B08":"assets/B08.webp","B09":"assets/07-pillow.webp","B10":"assets/B10.webp","B11":"assets/B11.webp","B12":"assets/B12.webp","B13":"assets/B13.webp","B15":"assets/B15.webp","B16":"assets/B16.webp","B17":"assets/B17.webp","B18":"assets/B18.webp","B19":"assets/B19.webp","B20":"assets/B20.webp","B21":"assets/B21.webp","B22":"assets/B22.webp","B23":"assets/B23.webp","B24":"assets/B24.webp","B25":"assets/B25.webp","B27":"assets/B27.webp","B28":"assets/B28.webp","B29":"assets/07-fan.webp","B30":"assets/B30.png","B31":"assets/B31.webp","B32":"assets/B32.webp","B33":"assets/B33.webp","B34":"assets/B34.webp","B35":"assets/B35.webp","B36":"assets/B36.webp","B37":"assets/B37.webp","B38":"assets/B38.webp","B39":"assets/B39.webp","B40":"assets/B40.webp","B41":"assets/B41.jpg","P01":"assets/P01.webp","P02":"assets/P02.webp","P03":"assets/P03.webp","P04":"assets/P04.webp","P05":"assets/P05.webp","P06":"assets/P06.webp","P07":"assets/P07.webp","P08":"assets/P08.webp","P09":"assets/P09.webp"},"roles":{"云岫":"P09","林知夏":"P06","安屿":"P04","张欣怡":"P05"}}, N=D.nodes, C=Object.fromEntries(D.cues.map(x=>[x.id,x])), pages={},$=id=>document.getElementById(id);
+function entry(k){if(!k)return '';let n=N[k];return n.beats[0]?.id||k}
+function make(bs,to,options){
+ let next=entry(to);
+ for(let i=bs.length-1;i>=0;i--){let id=bs[i].id;pages[id]={next,options:i===bs.length-1?options:null};next=id}
+ return next
+}
+for(const [k,n] of Object.entries(N)){
+ let opts=n.choices?.map(o=>({label:o.label,to:make(o.beats,o.next)}));
+ if(n.beats.length)make(n.beats,n.next,opts);else pages[k]={options:opts}
+}
+for(let p of Object.values(pages))if(p.next&&!C[p.next]){p.options=pages[p.next].options;p.next=''}
+const historyList=[],live=new Set();let bgm=null,v=null,se=null,seEnd=0,muted=false,slide;
+// M07 is enabled on first entry. Only ask for an interaction after an autoplay refusal.
+let titleTrack=null,uiTrack=null,menuOff=false,wantUnlock=false,menuAttempt=0,enteredMenu=false;
+const musicBtn=$('musicBtn'),enterCover=$('enterCover'),landing=$('landing'),sample=new Audio('assets/S03.mp3');
+sample.preload='auto';
+function entryHint(show){
+ enterCover.hidden=!show;
+ landing.classList.toggle('needsTap',show)
+}
+function musicStatus(label,on){
+ musicBtn.querySelector('span').textContent=label;
+ musicBtn.setAttribute('aria-pressed',String(on));
+ musicBtn.setAttribute('aria-label',on?'关闭封面音乐':'打开封面音乐');
+ musicBtn.classList.toggle('sounding',on)
+}
+function menuMusic(){
+ if(locked||landing.hidden||menuOff)return;
+ if(!store.volume){entryHint(false);musicStatus('音乐已关',false);return}
+ if(!titleTrack){
+  titleTrack=new Audio('assets/M07.mp3');titleTrack.key='M07';titleTrack.loop=true;titleTrack.mix=.21;
+  titleTrack.preload='auto'
+ }
+ const a=titleTrack,attempt=++menuAttempt;
+ live.add(a);a.volume=a.mix*store.volume/100;wantUnlock=false;
+ musicStatus('音乐加载中',true);
+ a.play().then(()=>{
+  if(titleTrack!==a||attempt!==menuAttempt||locked)return;
+  enteredMenu=true;wantUnlock=false;entryHint(false);
+  musicStatus(store.volume?'音乐已开':'音乐已关',!!store.volume)
+ }).catch(e=>{
+  if(titleTrack!==a||attempt!==menuAttempt||locked||e.name==='AbortError')return;
+  wantUnlock=e.name==='NotAllowedError';
+  entryHint(wantUnlock&&!enteredMenu&&!$('panel').open&&!!store.volume);
+  musicStatus(wantUnlock?'轻触播放':'重试音乐',false)
+ })
+}
+function leaveTitle(){
+ ++menuAttempt;wantUnlock=false;entryHint(false);
+ const a=titleTrack;titleTrack=null;
+ if(a){if(a.paused)stop(a);else fade(a,0,340)}
+}
+function allowEntry(){
+ if(locked||landing.hidden||enterCover.hidden)return;
+ enteredMenu=true;entryHint(false);menuMusic()
+}
+enterCover.onclick=allowEntry;
+musicBtn.onclick=()=>{
+ if(!store.volume||menuOff||!titleTrack||titleTrack.paused){
+  if(!store.volume){store.volume=100;persist()}
+  menuOff=false;enteredMenu=true;menuMusic()
+ }else{
+  menuOff=true;leaveTitle();musicStatus('音乐已关',false)
+ }
+};
+document.addEventListener('keydown',e=>{
+ if(locked||landing.hidden||e.repeat||e.metaKey||e.ctrlKey||e.altKey||document.querySelector('dialog[open]'))return;
+ if(!enterCover.hidden&&['Enter',' '].includes(e.key)){
+  e.preventDefault();allowEntry()
+ }
+});
+document.addEventListener('click',e=>{
+ if(locked||landing.hidden||!wantUnlock||!enterCover.hidden||musicBtn.contains(e.target)||!store.volume)return;
+ enteredMenu=true;menuMusic()
+},true);
+function syncMenuVolume(){
+ if(landing.hidden||locked||menuOff)return;
+ if(!store.volume){
+  if(titleTrack)leaveTitle();
+  musicStatus('音乐已关',false)
+ }else if(!titleTrack||titleTrack.paused)menuMusic()
+}
+function optionSound(confirm){
+ if(locked||!store.volume)return;
+ if(uiTrack&&live.has(uiTrack))stop(uiTrack);
+ const a=uiTrack=sample.cloneNode();a.key='S03';a.mix=confirm?.55:.29;
+ a.volume=a.mix*store.volume/100;live.add(a);
+ a.onended=()=>live.delete(a);
+ a.play().catch(()=>live.delete(a))
+}
+function soundButton(b){
+ b.addEventListener('pointerenter',e=>{
+  if(e.pointerType!=='touch'&&!b.disabled)optionSound(false)
+ });
+ b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))optionSound(false)});
+ b.addEventListener('click',()=>optionSound(true),true)
+}
+document.querySelectorAll('.titles button').forEach(soundButton);
+// A single clock keeps the lettering, dotted trail and paper plane in phase.
+const logo=document.querySelector('.logo'),plane=$('plane'),trail=$('trail');
+const letters=[...logo.querySelectorAll('#letters text')].map(t=>{
+ const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+ t.before(g);g.append(t);return g
+});
+const stars=[...logo.querySelectorAll('use[href="#spark"]')];
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const clamp01=x=>Math.max(0,Math.min(1,x)),cycle=8000;
+const ease=x=>x*x*(3-2*x);
+function paintTitle(time){
+ const t=(time%cycle)/1000,pi=Math.PI;
+ const travel=clamp01((t-2.6)/2.8),f=ease(travel);
+ let x=613,y=37,angle=-11,alpha=1,size=1,draw=1;
+ if(t<1.9||t>=5.4){
+  let phase=pi*(t<1.9?t+2.6:t-5.4)/2.25;
+  x+=7*Math.sin(phase);y+=9*Math.sin(phase);angle+=5*Math.sin(phase)
+ }else if(t<2.6){
+  let z=(t-1.9)/.7;
+  x+=210*z*z;y-=93*z*z;angle-=10*z;size+=.08*z;
+  alpha=1-ease(clamp01((z-.26)/.74));draw=alpha
+ }else{
+  x=116+497*f;y=37+16*(1-f)-Math.sin(2*pi*f)*13-39*Math.sin(pi*f)**2;
+  angle=-11+11*Math.sin(pi*f)-5*Math.sin(pi*2*f);
+  size=.55+.45*f;alpha=ease(clamp01(travel/.19));draw=clamp01((x-200)/413)
+ }
+ plane.setAttribute('transform','translate('+x+' '+y+') rotate('+angle+') scale('+size+')');
+ plane.style.opacity=alpha;
+ $('revealTrail').setAttribute('width',442*draw);
+ trail.style.strokeDashoffset=-time*38/cycle;
+ letters.forEach((g,i)=>{
+  const n=clamp01((t-2.88-i*.42)/.85);
+  const lift=Math.sin(n*pi)**2;
+  g.setAttribute('transform','translate(0 '+(-11*lift)+')')
+ });
+ stars.forEach((s,i)=>{s.style.opacity=.7+.3*Math.cos(pi*(t+i*.59))})
+}
+let animFrame,epoch;
+function titleMotion(){
+ cancelAnimationFrame(animFrame);
+ if(locked||$('landing').hidden||$('landing').classList.contains('classic')||document.hidden)return;
+ if(reduceMotion.matches){paintTitle(0);return}
+ epoch=performance.now();
+ function frame(now){
+  if($('landing').hidden)return;
+  paintTitle(now-epoch);animFrame=requestAnimationFrame(frame)
+ }
+ animFrame=requestAnimationFrame(frame)
+}
+reduceMotion.addEventListener('change',titleMotion);
+document.addEventListener('visibilitychange',titleMotion);
+
+function stop(a){if(!a)return;cancelAnimationFrame(a.raf);a.onended=null;a.pause();live.delete(a)}
+function play(k,vol,loop=false){
+ if(!k)return null;
+ let a=new Audio('assets/'+k+'.mp3');live.add(a);a.key=k;a.loop=loop;a.mix=vol;a.volume=vol*store.volume/100;a.muted=muted;a.onended=()=>live.delete(a);
+ a.play().catch(e=>{if(live.has(a)&&e.name!=='AbortError')$('error').textContent='播放失败 '+k+'，请先完整解压文件。'});return a
+}
+function fade(a,target,ms){if(!a)return;cancelAnimationFrame(a.raf);let start=storyTime(),from=a.mix;
+ function move(t){let u=Math.max(0,Math.min(1,(storyTime()-start)/ms));a.mix=from*(1-u)+target*u;a.volume=a.mix*store.volume/100;if(u<1)a.raf=requestAnimationFrame(move);else if(!target)stop(a)}
+ a.raf=requestAnimationFrame(move)}
+let requestId=0,choiceTimer,visit=0,voiceTimer=null;
+$('read').onclick=e=>{e.stopPropagation();$('reader').scrollTop=0;$('reader').showModal()};
+let displayTimer=null;
+function monitorScene(img){
+ const layer=document.createElement('div');
+ layer.className='bg memory';layer.dataset.key='B29';
+ layer.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <defs>
+   <linearGradient id="pagePaper" x2="15%" y2="100%">
+     <stop offset="0" stop-color="#cfdbf6"/><stop offset="1" stop-color="#c3cae0"/>
+   </linearGradient>
+ </defs>
+ <g class="credentials" fill="#4f6083" font-size="6.7" letter-spacing=".7" transform="skewY(-1.9)">
+  <text x="636" y="431">••••••••••</text>
+  <text x="636" y="449">••••••••••••••••••</text>
+ </g>
+ <g class="found" transform="matrix(1 -.038 -.002 1 568 401)" text-anchor="middle">
+   <rect width="184" height="90" rx="1" fill="url(#pagePaper)"/>
+   <path d="M9 31H175" stroke="#8ea7ca" stroke-width=".7"/>
+   <text x="92" y="22" font-size="10" fill="#394f73">考生姓名　易融鑫</text>
+   <text x="92" y="50" font-size="11" letter-spacing="1" fill="#41597c">录取院校</text>
+   <text x="92" y="73" font-size="18" font-weight="600" letter-spacing=".8" fill="#164485">广东金融学院</text>
+ </g>
+ </svg>`;
+ img.className='';img.alt='';img.removeAttribute('data-key');layer.prepend(img);
+ return layer
+}
+function setMonitor(layer,id,token){
+ if(!layer.classList.contains('memory'))return;
+ const later=['L021','L023','L025'].includes(id);
+ layer.classList.toggle('submitted',id==='L017'||id==='L019');
+ layer.classList.toggle('ready',later);
+ if(id!=='L019')return;
+ // The voice recording pauses between 1.36 and 1.88 s after the first clause.
+ const line=v,start=storyTime();
+ const reveal=()=>{
+   if(token!==requestId||historyList.at(-1)!==id)return;
+   const dt=storyTime()-start;
+   if((line&&!line.error?line.currentTime>=1.36:dt>=1360)||dt>=2300)layer.classList.add('ready');
+   else displayTimer=storyDelay(reveal,40)
+ };
+ reveal()
+}
+async function background(key){
+ const token=++requestId,id=historyList.at(-1);
+ clearInterval(displayTimer);displayTimer=null;
+ const current=$('visual').previousElementSibling;
+ const useMonitor=key==='B29'&&D.images[key].includes('07-fan');
+ if(current.dataset.key===key&&current.dataset.source===D.images[key]){
+  setMonitor(current,id,token);return
+ }
+ const im=new Image();im.className='bg';im.dataset.key=key;im.src=D.images[key];
+ if(key==='B31')im.style.objectFit='contain';
+ try{await im.decode()}catch{if(token===requestId)$('error').textContent='无法打开背景 '+key;return}
+ if(token!==requestId)return;
+ const layer=useMonitor?monitorScene(im):im;
+ layer.dataset.source=D.images[key];
+ $('visual').before(layer);
+ setMonitor(layer,id,token);
+ const fade=layer.animate([{opacity:0},{opacity:1}],{duration:500,easing:'ease-in-out'});
+ await fade.finished;
+ while(layer.previousElementSibling)layer.previousElementSibling.remove()
+}
+function showBoard(host, interactive) {
+ // Both beats use the real option labels and destinations. The establishing shot cannot commit a choice.
+ const opts=pages.L428.options;
+ const board=item('','div',host);board.className='noticeboard';
+ board.setAttribute('role','group');board.setAttribute('aria-label','校园公告栏');
+ const title=item('','div',board);title.className='boardSign';item('校园公告栏','b',title);
+ if(interactive){
+  const hint=item('','div',board);hint.className='boardHint';item('点击海报选择','b',hint)
+ }
+ opts.forEach((o,i)=>{
+   const poster=item('',interactive?'button':'div',board);
+   poster.className='poster '+(i?'job':'study');
+   const art=item('','span',poster);art.className='posterArt';
+   const title=i?'名企校招':'考研冲刺班';
+   art.setAttribute('role','img');art.setAttribute('aria-label',title);
+   const copy=item('','span',poster);copy.className='posterCopy';
+   const parts=o.label.split('，');
+   item(parts[0],'b',copy);item(parts.slice(1).join('，'),'span',copy);
+   if(!interactive)return;
+   poster.setAttribute('aria-label',title+'，'+o.label+(store.seen['L428-'+i]?'，已选':''));
+   enableChoice(poster,'L428',o,i)
+ })
+}
+function enableChoice(b,id,o,i){
+ const key=id+'-'+i;if(store.seen[key])item('已选','small',b);
+ soundButton(b);b.onclick=e=>{
+   e.stopPropagation();
+   if(locked||historyList.at(-1)!==id)return;
+   store.seen[key]=true;go(o.to)
+ }
+}
+
+function show(id,seek=false){
+ const turn=++visit;clearTimeout(choiceTimer);clearInterval(voiceTimer);voiceTimer=null;
+ $('read').hidden=id!=='L046';
+ const x=C[id],p=pages[id];$('error').textContent='';clearInterval(slide);stop(v);
+ if(x.row>=11&&x.row<=15){for(const a of live)if(a.loop)stop(a);bgm=null}
+ const fromTitle=!$('landing').hidden;
+ if(seek){for(const a of live)if(a!==titleTrack&&a!==uiTrack)stop(a);bgm=null;se=null}
+ if(fromTitle)leaveTitle();
+ if((bgm?.key||'')!==x.music){fade(bgm,0,x.fadeMs);bgm=play(x.music,0,true)}
+ if(bgm&&bgm.target!==x.gain){bgm.target=x.gain;fade(bgm,x.gain,x.fadeMs)}
+ if(x.se||x.row>seEnd)stop(se);
+ const active=seek?D.cues.find(t=>t.se&&t.row<=x.row&&t.seEndRow>=x.row):x;
+ if(active?.se&&active.se!=='S01'){se=play(active.se,active.seGain);seEnd=active.seEndRow}
+ if(x.voiceLeadMs&&x.voice){
+  v=null;
+  voiceTimer=storyDelay(()=>{
+    if(visit!==turn)return;
+    voiceTimer=null;v=play(x.voice,1)
+  },x.voiceLeadMs)
+ }else v=play(x.voice,1);
+ if(x.afterVoice&&v){
+  const line=v;
+  line.onended=()=>{
+   live.delete(line);if(line!==v||historyList.at(-1)!==id)return;
+   for(const a of live)if(a.loop)stop(a);
+   bgm=null;stop(se);se=play(x.afterVoice,.38);seEnd=x.row;
+
+  }
+ }
+ $('stage').className=id==='L462'?'end':'';$('start').hidden=true;$('box').hidden=false;
+ $('visual').className=x.background==='B30'?'media chat':x.background==='B01'?'media':'';
+ $('visual').style.setProperty('--scene','url("'+D.images[x.background]+'")');
+ const ready=background(x.background);
+ if(x.slides){let j=0;slide=storyDelay(()=>background(x.slides[++j%x.slides.length]),2500,true)}
+ // 头顶、取景下沿、人物横向中心，均按原文件比例
+ const framing={P01:[.003,.635,.49],P02:[.026,.655,.72],P09:[.082,.999,.46],P04:[.058,.955,.53],P05:[.015,.655,.51],P06:[.015,.645,.50],P07:[.039,.66,.51],P08:[.009,.999,.48]};
+ $('cast').className=x.portraits.length===3?'group':['P02','P08'].includes(x.portraits[0])?'singleRight':'';
+ $('cast').replaceChildren(...x.portraits.map((k,i)=>{
+   let im=new Image();im.alt=Object.keys(D.roles).find(n=>D.roles[n]===k)||"";im.src=D.images[k];
+   if(k==='P03'){im.className='face';return im}
+   const [hair,cut,cx]=framing[k],h=91/(cut-hair);
+   const left=x.portraits.length===3?[21,50,79][i]:['P02','P08'].includes(k)?78:50;
+   Object.assign(im.style,{height:h+'%',top:(9-hair*h)+'%',left:left+'%',transform:'translateX('+(-100*cx)+'%)'});
+   return im
+ }));
+ const end=id==='L462';
+ $('box').hidden=end;
+ $('ending').textContent=end?x.text.replace(/([，。！？])/g,'$1\n').trim():'';
+ $('name').textContent=x.speaker==='旁白'?'':x.speaker;$('text').textContent=end?'':x.text;
+ const choices=$('choices');choices.replaceChildren();
+ const isBoard=id==='L426'||id==='L428';
+ choices.className=isBoard?(id==='L426'?'bulletin preview':'bulletin'):'';
+ if(isBoard){
+   showBoard(choices,id==='L428');present(x,p,end);return
+ }
+ const reveal=()=>{if(turn!==visit)return;choices.replaceChildren(...(p.options||[]).map((o,i)=>{let b=document.createElement('button');b.textContent=o.label;
+ if(x.background==='B01'){let pic=new Image();pic.src=D.images[i?'B08':'B02'];pic.alt='';b.prepend(pic)}
+ enableChoice(b,id,o,i);return b}));
+ if(x.delay)choices.animate([{opacity:0},{opacity:1}],{duration:500,easing:'ease-out'});
+ };
+ if(x.delay)ready.then(()=>{if(turn===visit)choiceTimer=storyDelay(reveal,x.delay)});else reveal();
+ present(x,p,end);
+}
+const sticker={
+plane:'<path fill="#e6f9ff" d="M3 16 44 5 27 44 20 29 9 34 12 22Z"/><path fill="#66c2f1" d="m12 22 32-17-28 22-7 7Z"/><path fill="#377daf" d="m16 27 4 2-11 5Z"/><path d="m16 27 28-22M5 42l7-5M3 32l2-2"/>',
+book:'<path fill="#67c9cc" d="M4 10Q15 7 24 13 31 7 44 10V41Q33 38 24 43 15 38 4 41Z"/><path fill="#fff9de" d="M7 6Q16 5 24 10 33 5 41 6V36Q31 35 24 39 15 35 7 36Z"/><path d="M24 10V39M11 16l8 1m-8 5 8 1m-8 5 5 1m13-6 8-1m-8 6 8-1" stroke="#6091a3"/><path fill="#ff8658" d="M29 8V20L33 16 36 18V6Z"/>',
+folder:'<path fill="#ffab43" d="M4 36V10Q4 7 8 7h10l6 6h16v25Z"/><path fill="#fff" d="M10 14 37 9 41 30 14 33Z"/><path fill="#83c9de" d="m14 17 20-4 1 8-20 2Z"/><path fill="#ffe16e" d="M4 37 9 19H45L40 38Q40 41 36 41H8Q4 41 4 37Z"/><path d="M16 24h9" stroke="white" stroke-width="3"/>',
+gear:'<path fill="#91ccec" d="M20 3h8l1 6 4 2 6-3 5 7-5 5 1 5 5 3-3 8-6-1-4 3v6H17v-6l-5-3-6 1-3-8 5-3 1-5-5-5 5-7 6 3 4-2Z"/><circle cx="24" cy="24" r="9.5" fill="#fff8db"/><circle cx="24" cy="24" r="5" fill="#ffbd4a"/>',
+full:'<rect x="5" y="7" width="38" height="31" rx="4" fill="#c2e4fa"/><path d="M10 20V12H19m10 0h9v8m0 6v7H29m-10 0H10v-7" stroke-width="3"/><path d="M18 43H30M24 38v5"/>',
+auto:'<path fill="#80dbb5" d="M5 9 25 24 5 39ZM25 9 45 24 25 39Z"/>',
+save:'<path fill="#79b5f8" d="M6 5h30l6 7v30H6Z"/><path fill="#fffdf7" d="M13 5H34V18H13ZM12 42V25H36V42Z"/><path d="M29 9V14M17 30H29M17 35H25"/>',
+menu:'<rect x="4" y="5" width="17" height="16" rx="4" fill="#f78e64"/><rect x="27" y="5" width="17" height="16" rx="4" fill="#ffd75f"/><rect x="4" y="27" width="17" height="16" rx="4" fill="#7ec3f5"/><rect x="27" y="27" width="17" height="16" rx="4" fill="#88d6bd"/>',
+phone:'<path fill="white" d="M9 4 5 10C4 23 25 43 37 43L44 35 32 27 27 32 16 21 20 14Z"/>'
+};
+function icon(k){return '<svg class="icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#304968" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+sticker[k]+'</svg>'}
+document.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)));
+function fold(){$('tools').classList.toggle('fold');let hidden=$('tools').classList.contains('fold');$('fold').textContent=hidden?'«':'»';$('fold').title=hidden?'展开功能栏':'收起功能栏';$('fold').setAttribute('aria-label',$('fold').title)}
+document.addEventListener('fullscreenchange',()=>document.querySelectorAll('.expand').forEach(b=>b.textContent=document.fullscreenElement?'退出全屏':'全屏显示'));
+
+D.images.COVER="art03/campus.png";
+let store={slots:[],seen:{},speed:42,wait:2,volume:100},automatic=false,typing,finish,deadline,cache=[],memoryOnly=false;
+try{Object.assign(store,JSON.parse(localStorage.getItem('gjfy.story.v1')||'{}'))}catch{memoryOnly=true}
+function persist(){try{localStorage.setItem('gjfy.story.v1',JSON.stringify(store))}catch{memoryOnly=true}}
+function save(n=0){store.slots[n]={path:historyList.slice(),time:Date.now()};persist()}
+function loadSlot(n){let path=store.slots[n]?.path;if(!path?.length||!path.every(id=>C[id]))return;
+ closePanel();toggle(false);historyList.splice(0,historyList.length,...path);show(path.at(-1),true)}
+function begin(){if(store.slots[0]){panel('重新开始');item('开始新游戏会更新自动存档，手动存档将保留。');button('开始新游戏',fresh);button('返回',closePanel)}else fresh()}
+function fresh(){closePanel();historyList.length=0;go('L003',true)}
+function go(id,seek=false){historyList.push(id);show(id,seek)}
+function home(){
+ closePanel();toggle(false);clearInterval(typing);finish=null;clearInterval(slide);++visit;clearTimeout(choiceTimer);clearInterval(voiceTimer);voiceTimer=null;
+ $('choices').className='';
+ for(const a of live)stop(a);v=se=bgm=titleTrack=null;historyList.length=0;entryHint(false);
+ for(let k of ['choices','ending','cast'])$(k).replaceChildren();
+ for(let k of ['read','box','tools','chapter','call'])$(k).hidden=true;
+ $('visual').className='';$('landing').hidden=false;$('start').hidden=false;$('resume').disabled=!store.slots[0];$('stage').className='cover';$('next').hidden=true;coverTheme();background(store.cover||'COVER');menuMusic()
+}
+function step(){
+ if(locked||!historyList.length||document.querySelector('dialog[open]'))return;
+ if(finish){finish();return}
+ const p=pages[historyList.at(-1)];if(p.options||!$('call').hidden)return;
+ if(p.next)go(p.next);else home()
+}
+function toggle(on=!automatic){automatic=on;$('auto').classList.toggle('on',on);$('auto').setAttribute('aria-pressed',on);deadline=0}
+function present(x,p,end){
+ const knock=()=>{if(x.se==='S01'){stop(se);se=play(x.se,x.seGain);seEnd=x.seEndRow}};
+ $('landing').hidden=true;$('tools').hidden=end;$('chapter').hidden=end||x.id==='L046';$('call').hidden=x.id!=='L281';
+ $('chapter').innerHTML='<b>'+String(x.section).padStart(2,'0')+'</b>'+D.sections[x.section-1].title;
+ $('next').hidden=!!p.options||!$('call').hidden;$('next').textContent=end?'返回封面':'';
+ clearInterval(typing);deadline=0;finish=null;
+ if(!end&&store.speed&&!p.options){
+ let i=0;const t=$('text');t.textContent='';
+ finish=()=>{clearInterval(typing);t.textContent=x.text;finish=null;knock()};
+ typing=setInterval(()=>{if(locked||document.hidden||document.querySelector('dialog[open]'))return;t.textContent=x.text.slice(0,++i);if(i>=x.text.length)finish()},store.speed)
+ }else knock()
+ save();
+ const next=(p.options?.map(o=>o.to)||[p.next]).map(k=>C[k]).filter(Boolean);
+ if(next.some(n=>n.id==='L426'||n.id==='L428')){
+   const preload=new Image();preload.src='assets/06-posters.webp'
+ }
+ cache=[...new Set(next.flatMap(n=>[n.background,...n.portraits]))].map(k=>{let im=new Image();im.src=D.images[k];return im});
+}
+setInterval(()=>{
+ if(locked)return;let id=historyList.at(-1);
+ if(!automatic||!id||!pages[id].next||pages[id].options||finish||document.hidden||document.querySelector('dialog[open]')||!$('call').hidden||voiceTimer!==null||[v,['heart','S01','applause'].includes(se?.key)?se:null].some(a=>a&&live.has(a)&&!a.error&&!a.paused)){deadline=0;return}
+ if(!deadline)deadline=storyTime()+store.wait*1000;
+ if(storyTime()>=deadline)step()
+},120)
+$('answer').onclick=e=>{e.stopPropagation();if(finish)finish();go(pages.L281.next)};
+$('visual').onclick=$('box').onclick=step;
+document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||!historyList.length)return;
+ if(e.key==='Escape'){e.preventDefault();menu()}else if([' ','ArrowRight','Enter'].includes(e.key)&&!e.target.closest('button')){e.preventDefault();step()}});
+function panel(title){$('heading').textContent=title;$('content').replaceChildren();if(!$('panel').open)$('panel').showModal();$('content').dataset.page=title;$('content').scrollTop=0;$('heading').insertAdjacentHTML('afterbegin',icon(({'对话回看':'book','游戏设置':'gear','保存进度':'save','读取存档':'folder'})[title]||'menu'))}
+function closePanel(){if($('panel').open)$('panel').close()}
+function item(t,tag='p',parent=$('content')){let e=document.createElement(tag);e.textContent=t;parent.append(e);return e}
+function button(t,fn,parent){let b=item(t,'button',parent);b.onclick=fn;return b}
+function rewind(){let i=historyList.slice(0,-1).findLastIndex(id=>pages[id].options);if(i<0)return;closePanel();toggle(false);historyList.length=i+1;show(historyList[i],true)}
+function menu(){
+ panel('游戏菜单');button('继续阅读',closePanel).className='primary';
+ button('返回上个选择点',rewind).disabled=!historyList.slice(0,-1).some(id=>pages[id].options);
+ button('存档',()=>slots(true));button('读档',()=>slots());button('对话回看',logbook);button('游戏设置',settings);button(document.fullscreenElement?'退出全屏':'全屏显示',fullscreen);button('返回封面',home)
+}
+function logbook(){
+ panel('对话回看');for(let [i,k] of historyList.entries()){
+ let x=C[k],o=pages[k].options?.find(o=>o.to===historyList[i+1]);
+ let r=item('','p');if(x.speaker!=='旁白')item(x.speaker,'b',r);r.append(x.text);if(o)item('已选　'+o.label,'small')
+ }
+ $('content').scrollTop=$('content').scrollHeight
+}
+function slots(write=false){
+ panel(write?'保存进度':'读取存档');
+ const holder=item('','div');holder.className='album';
+ for(let i=0;i<4;i++){
+ let s=store.slots[i],x=C[s?.path.at(-1)];
+ let r=button('',()=>{
+  if(!write){loadSlot(i);return}
+  function done(){save(i);slots(true);$('notice').textContent=memoryOnly?'浏览器限制了本地存储，本次存档仅在页面关闭前有效。':'已保存至手动存档 '+i}
+  if(x){panel('覆盖存档 '+i+'？');item('原来的进度将被替换。');button('取消',()=>slots(true));button('确认覆盖',done).className='primary'}else done()
+ },holder);
+ r.className='slot';r.disabled=write?!i:!x;
+ let pic=item('','div',r);pic.className='thumb';
+ if(x){item('','img',pic).src=D.images[x.background]}else pic.textContent=write?'＋':'—';
+ item(i?'手动存档 0'+i:'自动存档','b',pic);
+ let info=item('','div',r);info.className='detail';
+ if(x){
+  item(D.sections[x.section-1].title,'strong',info);item(x.text,'span',info);
+  const t=new Date(s.time),pad=n=>String(n).padStart(2,'0');
+  item(t.getFullYear()+'.'+pad(t.getMonth()+1)+'.'+pad(t.getDate())+'　'+pad(t.getHours())+':'+pad(t.getMinutes()),'small',info)
+ }else item(write?'点击保存':'暂无存档','span',info)
+ }
+ item(memoryOnly?'浏览器限制了本地存储，关闭页面后进度会丢失。':write?'选择手动存档位保存。自动存档会随阅读进度更新。':'存档保留在当前浏览器和游戏地址下。','small').id='notice';
+}
+function settings(){
+ panel('游戏设置');
+ for(const [key,title,max,min] of [['speed','逐字间隔',100,0],['wait','自动翻页',8,1],['volume','总音量',100,0]]){
+ let row=item('','label');item(title,'span',row);let input=item('','input',row),out=item('','output',row);
+ input.type='range';input.min=min;input.max=max;input.value=store[key];input.setAttribute('aria-label',title);
+ input.oninput=()=>{store[key]=+input.value;out.textContent=key==='speed'?(store.speed?store.speed+' 毫秒':'整句显示'):input.value+(key==='wait'?' 秒':'%');persist();
+ if(key==='volume'){
+   for(const a of live)a.volume=a.mix*store.volume/100;
+   syncMenuVolume()
+  }
+ if(key==='speed'&&finish&&!store.speed)finish()
+ };input.oninput()
+ }
+ let pick=item('','div');pick.className='pick';item('标题画面','span',pick);
+ for(let [k,t] of [['COVER','夏日插画'],['B13','原版校门']]){
+ let btn=button(t,()=>{store.cover=k;persist();coverTheme();if(!historyList.length)background(k);pick.querySelectorAll('button').forEach(b=>b.classList.toggle('chosen',b===btn))},pick);
+ btn.classList.toggle('chosen',k===(store.cover||'COVER'))
+ }
+ button('完成',closePanel).className='primary'
+}
+function coverTheme(){$('landing').classList.toggle('classic',store.cover==='B13');titleMotion()}
+$('panel').onclick=e=>{if(e.target===$('panel')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePanel()}}
+async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('error').textContent='当前浏览器不支持全屏';setTimeout(()=>$('error').textContent='',3000)}}
+// The orientation screen sits above open save/settings dialogs.
+const rotatePanel=$('rotate'),portraitView=matchMedia('(orientation: portrait)'),coarse=matchMedia('(pointer: coarse)');
+const isMobile=()=>coarse.matches||navigator.userAgentData?.mobile||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&navigator.platform==='MacIntel');
+const heldAudio=new Set(),retryAudio=new Set();
+let locked=false,holdSince=0,pausedMs=0;
+function storyTime(){return (locked?holdSince:performance.now())-pausedMs}
+function storyDelay(fn,ms,repeat=false){
+ let until=storyTime()+ms;
+ const task=setInterval(()=>{
+  if(locked||storyTime()<until)return;
+  if(repeat)until=storyTime()+ms;else clearInterval(task);
+  fn()
+ },40);
+ return task
+}
+function resumeSound(a){
+ if(!live.has(a)||a.ended||locked)return;
+ a.play().then(()=>retryAudio.delete(a)).catch(e=>{
+  if(!locked&&live.has(a)&&e.name==='NotAllowedError')retryAudio.add(a)
+ })
+}
+function resumePending(){
+ if(locked)return;
+ for(const a of retryAudio){retryAudio.delete(a);resumeSound(a)}
+}
+function checkTurn(){
+ const block=isMobile()&&portraitView.matches;
+ if(block===locked)return;
+ locked=block;
+ document.documentElement.classList.toggle('waitTurn',block);
+ if(block){
+  holdSince=performance.now();
+  const playing=historyList.length>0;
+  $('turnTitle').textContent=(Math.min(innerWidth,innerHeight)>600||/iPad/.test(navigator.userAgent))?'请将设备横过来':'请将手机横过来';
+  $('turnHint').textContent=playing?'游戏已暂停，横屏后继续':'横屏后自动进入游戏';
+  cancelAnimationFrame(animFrame);
+  for(const a of live)if(!a.paused&&!a.ended){heldAudio.add(a);a.pause()}
+  if(!rotatePanel.open)rotatePanel.showModal()
+ }else{
+  pausedMs+=performance.now()-holdSince;
+  rotatePanel.close();
+  for(const a of heldAudio)if(a!==titleTrack)resumeSound(a);
+  heldAudio.clear();titleMotion();
+  if(!$('landing').hidden&&!menuOff)menuMusic()
+ }
+}
+rotatePanel.addEventListener('cancel',e=>e.preventDefault());
+rotatePanel.addEventListener('close',()=>{if(locked&&!rotatePanel.open)rotatePanel.showModal()});
+for(const m of [portraitView,coarse])m.addEventListener('change',checkTurn);
+window.addEventListener('resize',checkTurn);
+window.addEventListener('pageshow',checkTurn);
+document.addEventListener('visibilitychange',checkTurn);
+document.addEventListener('pointerdown',resumePending,true);
+document.addEventListener('keydown',resumePending,true);
+checkTurn();
+
+home()
+</script></html>
