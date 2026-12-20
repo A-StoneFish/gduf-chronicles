@@ -3,7 +3,7 @@ import json, hashlib, base64
 from pathlib import Path
 
 root = out = Path(__file__).resolve().parent
-s=(root/'index.html').read_text()
+s=(root/'index.html').read_text(encoding='utf-8')
 d=json.loads(s.split('const D=')[1].split(', N=D.nodes')[0])
 paths=['assets/'+k for k in ['B07.webp','V033.mp3','S09.mp3','S03.mp3','M07.mp3']]
 index={};packs={}
